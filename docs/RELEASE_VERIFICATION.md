@@ -20,15 +20,15 @@ end and stay unverified until someone does them.
 
 | Run | Chromium | Firefox | WebKit |
 |---|---|---|---|
-| Unit tests (`npm test`) | 129/129 | n/a | n/a |
+| Unit tests (`npm test`) | 137/137 | n/a | n/a |
 | `slice2.probe.mjs`: authority, privacy, recovery | 29/29 | 29/29 | not run |
-| `slice3.probe.mjs`: full ceremony | 49/49 | 49/49 | 43/49 (all 6 failures are audio, see below) |
+| `slice3.probe.mjs`: full ceremony | 49/49 | 49/49 | 43/49 (all 6 failures are audio, see below; run before the End-clears change) |
 | `long-question.probe.mjs` | 8/8 | 8/8 | not run |
-| `slice4.probe.mjs`: GM race, no scene, slow link, disable/re-enable | 17/17 | 16/16 (slow-link timing is Chromium-only) | not run |
-| Installed from manifest URL, then `slice3` + `slice4` | 49/49, 17/17 | — | — |
-| Uninstalled, then world load (GM and player) | 2/2 | — | — |
+| `slice4.probe.mjs`: GM race, no scene and shortcuts, slow link, end-save preference, disable/re-enable | 25/25 | 24/24 (slow-link timing is Chromium-only) | not run |
+| **Installed by Foundry from the public GitHub manifest URL**, then `slice3` + `slice4` | 49/49, 25/25 | — | — |
+| Uninstalled, then world load (GM and player) | 2/2 (local-manifest install, before the End-clears change) | — | — |
 
-Results files: `tests/integration/results-*.json` (engine in the file name, Chromium unsuffixed). Screenshots: `tests/integration/evidence/` (`firefox/` and `webkit/` subfolders). All test data is fictional.
+Results files: `tests/integration/results-*.json`, kept locally only because they contain local machine paths (engine in the file name, Chromium unsuffixed). Screenshots: `tests/integration/evidence/` (`firefox/` and `webkit/` subfolders). All test data is fictional.
 
 ### WebKit
 
@@ -72,11 +72,11 @@ Playwright's Windows WebKit has no Web Audio API. Foundry core itself fails to l
 | A32 | Pass | slice3 A32; unit corrupt-data tests |
 | A33 | Pass | slice3 A33 |
 | A34 | Pass | slice3 A34 |
-| A35 | Pass | slice2 A35a–c, slice3 A35, A35b, A35c |
+| A35 | Pass | slice2 A35a–c, slice3 A35, A35b, A35c; slice4 E01–E05 (End and Abandon clear the table, revealed cards included; the GM's save preference Ask, Always or Never is honoured; a player joining afterwards receives no card) |
 | A36 | Pass | slice2 A36a/b |
 | A37 | Pass | slice2 A37 |
 | A38 | Pass | slice2 A38, slice3 A38, slice4 D03/D07 |
-| A39 | Pass (local only) | slice3 A39; package installed through Foundry from a manifest URL. **Forge not tested** |
+| A39 | Pass (self-hosted) | slice3 A39; package installed by Foundry from the public GitHub manifest URL, files byte-identical to the build. **Forge not tested** |
 | A40 | Pass | slice2 A40; unit projection allowlist tests |
 | A41 | Pass (local, plus simulated slow link) | slice3 A41: a player downloads only the back and the revealed faces. slice4 T01 (150 ms latency, 4 Mbit/s): name appeared 29 ms after the GM's click, face image after 964 ms (379 KB WebP). **Real remote timing not measured** |
 | A42 | Pass | slice4 D00–D08 (disable mid-reading, journal readable while disabled, re-enable, abandon, fresh reading); uninstall through Foundry setup, world loads cleanly; reinstall restores the module |
@@ -87,13 +87,19 @@ Playwright's Windows WebKit has no Web Audio API. Foundry core itself fails to l
 
 Fix (`scripts/core/snapshot-store.mjs`, `scripts/foundry/public-state-store.mjs`): a value delivered by Foundry's own change event is in server order. A same-revision value from that source whose content differs therefore replaces the current one. Identical content, in any key order, is still ignored, so no cue repeats. Older revisions are still never accepted. Five unit tests cover this. Afterwards, 16 of 16 live races (6 + 10) ended with every client matching the server. In every live race the Abandon happened to reach the server last; the opposite order is covered by the unit tests only.
 
-## Limitation found: no active scene
+## Limitation found and addressed: no active scene
 
-Foundry core ignores scene-control tool clicks while no canvas is ready (`client/applications/ui/scene-controls.mjs`, `#onChangeTool`: `if ( !canvas.ready ) return;`). With no active scene, the module's eye (GM console) and gem (reopen stage) buttons are visible but do nothing. New readings still open on every player's screen. The module API works, and the quick guide documents hotbar macros for it. Adding a launcher that does not depend on the canvas is an owner decision.
+Foundry core ignores scene-control tool clicks while no canvas is ready (`client/applications/ui/scene-controls.mjs`, `#onChangeTool`: `if ( !canvas.ready ) return;`). With no active scene, the module's eye (GM console) and gem (reopen stage) toolbar buttons are visible but do nothing. New readings still open on every player's screen.
+
+At the owner's request, the module now registers two keyboard shortcuts that work without a canvas: **Shift+O** reopens the stage, and **Shift+G** opens the GM console (restricted to GMs and Assistant GMs). Neither collides with a core Foundry 14 binding or a browser-reserved combination, and both can be changed in Configure Controls. slice4 K01–K03 covers them. The macros in the quick guide remain an alternative.
+
+## Owner decision implemented: End clears the table
+
+Ending or abandoning a reading now publishes an ended state with the spread's outline only: no card identity, orientation or question. Validation refuses any ended state that still carries one. Saving happens before the table is cleared, governed by the world setting **When a reading ends**: Ask each time (default), Always save to the journal, or Never save.
 
 ## Package
 
-`python tools/build-release.py` builds `dist/sacred-obsidian-tarot-v0.1.0.zip` (88 files, 78.9 MB) and verifies it:
+`python tools/build-release.py` builds `dist/sacred-obsidian-tarot-v0.1.0.zip` (92 files, 78.9 MB, sha256 `f869870a65281acf1ff3a76b9f1314550847ac5e52dd5b037ad1083eb9a0757f`) and verifies it:
 - every file is on an allowlist, with `module.json` at the ZIP root;
 - every manifest reference, relative import and template path resolves, and there are no external URLs or imports;
 - the deck has 22 unique ids, every image decodes at the approved size, and the PNGs are byte-identical to the originals;
@@ -104,13 +110,19 @@ A deliberately broken copy (stray file, truncated WebP, missing cue, syntax erro
 
 The package contains the 23 approved PNGs (69 MB) as fallback and source of truth beside the 9.5 MB of WebP copies. Players download only the WebP files they are shown. The PNGs only add to install size.
 
-`module.json` has no `manifest`, `download`, `url`, `authors` or `license` yet: where it is hosted and under what name and licence are owner decisions. Build with `--manifest-url` and `--download-url` once a host is chosen. The install test used `http://localhost:8765/`.
+The PNGs stay in the package at the owner's request.
+
+## Published (owner approved)
+
+- Repository: https://github.com/ghostpencil/sacred-obsidian-tarot (public). Code is MIT; art, card texts and audio are all rights reserved (see `LICENSE`). Commits use the GitHub no-reply address. Raw test logs, spike results, the offline prototype and `dist/` are not committed.
+- Release v0.1.0: https://github.com/ghostpencil/sacred-obsidian-tarot/releases/tag/v0.1.0, with `sacred-obsidian-tarot-v0.1.0.zip` and `module.json`.
+- Manifest URL: `https://github.com/ghostpencil/sacred-obsidian-tarot/releases/latest/download/module.json`. Fetched anonymously (HTTP 200); the downloaded ZIP's hash equals the build.
 
 ## Not verified: needs the owner
 
-1. **The Forge** (the real target): install via manifest URL or the Forge's import, then a multiplayer session with real remote players. Needs a public host for `module.json` and the ZIP. Publishing anywhere needs owner approval.
+1. **The Forge** (the real target): install from the manifest URL above, then a multiplayer session with real remote players.
 2. **Apple Safari** on macOS or iOS (not available on this machine).
 3. **Listening to the audio mix** (draft cues, never auditioned by a person).
 4. **Visual sign-off of the WebP copies** against the PNGs.
 5. **Upgrade path**: only one version exists, so upgrading from 0.1.0 to a later version is untested.
-6. Owner decisions: no-scene launcher; hosting, authors and licence for `module.json`; clearing the last ended reading at End; keywords-only on the stage (STATUS open questions 4–5).
+6. Owner decision still open: keywords-only on the stage, with significance in the enlarged view.
