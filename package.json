@@ -1,0 +1,9 @@
+{
+  "name": "sacred-obsidian-tarot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sacred Obsidian — The Emperor's Tarot: a system-agnostic Foundry VTT ceremony module.",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\""
+  }
+}

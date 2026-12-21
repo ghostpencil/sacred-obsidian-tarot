@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sessionId": "example-reading-001",
+  "revision": 4,
+  "phase": "active",
+  "controllerId": "example-gm-001",
+  "deckId": "sacred-obsidian",
+  "deckVersion": "1.0.0",
+  "layoutId": "four-cardinals",
+  "publicQuestion": "What shadows lie along our path?",
+  "presentation": {"showSignificance": true, "effectsEnabled": true, "soundsEnabled": true},
+  "slots": [
+    {"id":"s1","label":"Preeminent Cardinal","revealed":true,"cardId":"the-inquisitor","orientation":"upright"},
+    {"id":"s2","label":"Signifier","revealed":false},
+    {"id":"s3","label":"Opposition","revealed":false},
+    {"id":"s4","label":"Final Signifier","revealed":false}
+  ],
+  "lastEvent": {"id":"example-reading-001:4","kind":"reveal","slotId":"s1"},
+  "updatedAt":"2026-12-20T18:00:00Z"
+}

@@ -1,0 +1,106 @@
+{
+  "SOT": {
+    "Title": "Sacred Obsidian",
+    "Stage": {
+      "Title": "Sacred Obsidian — The Reading",
+      "Empty": "No reading is in progress.",
+      "Unavailable": "The current reading cannot be shown.",
+      "Concealed": "Concealed",
+      "Reversed": "Reversed",
+      "Upright": "Upright",
+      "CardBackAlt": "Face-down card",
+      "Clarifiers": "Clarifiers",
+      "ShowAll": "Show full question",
+      "ShowLess": "Show less",
+      "Inspect": "Inspect {name}",
+      "CloseInspect": "Close",
+      "Mute": "Mute ceremony sound",
+      "Unmute": "Unmute ceremony sound",
+      "Volume": "Ceremony volume",
+      "ReducedMotion": "Reduce motion",
+      "EnableSound": "Enable Sound",
+      "EnableSoundHint": "Your browser is holding sound until you click.",
+      "Controls": "Your sound and motion settings"
+    },
+    "Console": {
+      "Title": "Sacred Obsidian — GM Console",
+      "Spread": "Spread",
+      "Question": "Question or title (public)",
+      "QuestionPlaceholder": "What lies ahead?",
+      "Mode": "Draw",
+      "ModeRandom": "Random",
+      "ModePrepared": "Prepared",
+      "Reversals": "Allow reversed cards",
+      "ShowSignificance": "Show keywords and significance",
+      "Effects": "Visual effects",
+      "Sounds": "Sounds",
+      "PreparedHeading": "Prepared cards — private until revealed",
+      "ChooseCard": "— choose a card —",
+      "ReversedShort": "Reversed",
+      "Begin": "Begin Reading",
+      "RevealNext": "Reveal Next",
+      "Reveal": "Reveal",
+      "Revealed": "Revealed",
+      "ClarifierHeading": "Clarifier",
+      "ClarifierRandom": "Random unused card",
+      "AddClarifier": "Add Clarifier",
+      "Save": "Save Reading",
+      "End": "End Reading",
+      "Abandon": "Abandon Reading",
+      "OpenStage": "Open Stage",
+      "PrivateHeading": "Private order — visible only in this console",
+      "DetachedMine": "This reading is still on the table, but its hidden cards were lost when this browser reloaded. It cannot be resumed. You may save what was revealed, then abandon it to clear the table; no hidden card will be shown.",
+      "DetachedOther": "Another GM is conducting this reading. You can watch it on the stage. Abandon it only if that GM has left and it needs clearing.",
+      "UnsafePermission": "This world lets non-GM roles modify world settings (Configure Permissions → Modify Configuration Settings). Players could alter a reading, so readings are disabled until that permission is limited to Assistant GM and above.",
+      "DeckError": "The deck could not be loaded, so readings are unavailable.",
+      "SavedCreated": "Reading saved to the journal: {name}",
+      "SavedUpdated": "Saved reading updated: {name}"
+    },
+    "Confirm": {
+      "BeginTitle": "Begin the reading?",
+      "BeginBody": "All players will see the cards dealt face down.",
+      "EndTitle": "End the reading?",
+      "EndBody": "The table is cleared for everyone, revealed cards included. Unrevealed cards stay hidden and are not saved.",
+      "EndBodySaving": "The revealed cards are saved to the journal, then the table is cleared for everyone. Unrevealed cards stay hidden and are not saved.",
+      "EndSave": "Save and End",
+      "EndNoSave": "End without Saving",
+      "EndPlain": "End Reading",
+      "Cancel": "Cancel",
+      "AbandonTitle": "Abandon the reading?",
+      "AbandonBody": "The table is cleared for everyone, revealed cards included. No hidden card is revealed.",
+      "AbandonBodySaving": "The revealed cards are saved to the journal, then the table is cleared for everyone. No hidden card is revealed.",
+      "AbandonSave": "Save and Abandon",
+      "AbandonNoSave": "Abandon without Saving",
+      "AbandonPlain": "Abandon Reading"
+    },
+    "Settings": {
+      "EndSave": {
+        "Name": "When a reading ends",
+        "Hint": "Ending or abandoning a reading clears the table for everyone, revealed cards included; only a saved journal entry keeps them. Choose whether to be asked each time, always save, or never save.",
+        "ask": "Ask each time",
+        "always": "Always save to the journal",
+        "never": "Never save"
+      }
+    },
+    "Keys": {
+      "OpenStage": "Sacred Obsidian: Reopen Reading",
+      "OpenStageHint": "Open the reading stage. Works even when no scene is active.",
+      "OpenConsole": "Sacred Obsidian: GM Console",
+      "OpenConsoleHint": "Open the GM console. Works even when no scene is active."
+    },
+    "Archive": {
+      "Untitled": "Sacred Obsidian Reading",
+      "None": "No cards were revealed.",
+      "Deck": "Deck",
+      "Saved": "Saved"
+    },
+    "Launcher": {
+      "Console": "Sacred Obsidian: GM Console",
+      "Stage": "Sacred Obsidian: Reopen Reading"
+    },
+    "Error": {
+      "Generic": "Sacred Obsidian: {message}",
+      "GmOnly": "Only a Gamemaster can open the console."
+    }
+  }
+}

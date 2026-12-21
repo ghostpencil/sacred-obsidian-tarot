@@ -1,0 +1,78 @@
+<section class="sot-stage{{#if reduced}} sot-reduced{{/if}}" data-layout="{{layoutId}}">
+  <header class="sot-toolbar" role="group" aria-label="{{localize "SOT.Stage.Controls"}}">
+    {{#if needsUnlock}}
+      <button type="button" class="sot-unlock" data-action="enableSound" data-tooltip="{{localize "SOT.Stage.EnableSoundHint"}}">
+        <i class="fa-solid fa-volume-high" inert></i> {{localize "SOT.Stage.EnableSound"}}
+      </button>
+    {{/if}}
+    <button type="button" class="sot-icon" data-action="toggleMute" aria-pressed="{{prefs.muted}}"
+            aria-label="{{#if prefs.muted}}{{localize "SOT.Stage.Unmute"}}{{else}}{{localize "SOT.Stage.Mute"}}{{/if}}"
+            data-tooltip="{{#if prefs.muted}}{{localize "SOT.Stage.Unmute"}}{{else}}{{localize "SOT.Stage.Mute"}}{{/if}}">
+      <i class="fa-solid {{#if prefs.muted}}fa-volume-xmark{{else}}fa-volume-low{{/if}}" inert></i>
+    </button>
+    <input type="range" class="sot-volume" name="volume" min="0" max="100" step="5" value="{{volumePercent}}"
+           aria-label="{{localize "SOT.Stage.Volume"}}" data-tooltip="{{localize "SOT.Stage.Volume"}}">
+    <label class="sot-motion">
+      <input type="checkbox" name="reducedMotion"{{#if prefs.reducedMotion}} checked{{/if}}>
+      {{localize "SOT.Stage.ReducedMotion"}}
+    </label>
+  </header>
+
+  {{#if active}}
+    {{#if question}}
+      <div class="sot-question-wrap">
+        <h2 class="sot-question{{#if questionClamped}} sot-clamped{{/if}}" id="sot-question-text">{{question}}</h2>
+        {{#if questionLong}}
+          <button type="button" class="sot-question-toggle" data-action="toggleQuestion" aria-expanded="{{#if questionClamped}}false{{else}}true{{/if}}" aria-controls="sot-question-text">
+            {{#if questionClamped}}{{localize "SOT.Stage.ShowAll"}}{{else}}{{localize "SOT.Stage.ShowLess"}}{{/if}}
+          </button>
+        {{/if}}
+      </div>
+    {{/if}}
+    {{#each groups}}
+      {{#if (eq kind "clarifiers")}}<h3 class="sot-group-heading">{{localize "SOT.Stage.Clarifiers"}}</h3>{{/if}}
+      <ol class="sot-slots sot-{{kind}}">
+        {{#each slots}}
+          <li class="sot-slot" data-slot-id="{{id}}" data-revealed="{{revealed}}"{{#if family}} data-family="{{family}}"{{/if}}>
+            {{#if revealed}}
+              <button type="button" class="sot-card{{#if reversed}} sot-reversed{{/if}}" data-action="inspect" data-slot-id="{{id}}"
+                      aria-label="{{localize "SOT.Stage.Inspect" name=name}}">
+                <img src="{{image}}" data-fallback="{{fallbackImage}}" alt="" loading="lazy" width="1024" height="1536">
+              </button>
+            {{else}}
+              <div class="sot-card">
+                <img src="{{@root.back}}" data-fallback="{{@root.fallbackBack}}" alt="{{localize "SOT.Stage.CardBackAlt"}}" width="1024" height="1536">
+              </div>
+            {{/if}}
+            <p class="sot-position">{{label}}</p>
+            {{#if revealed}}
+              <p class="sot-name">{{name}}</p>
+              {{#if reversed}}<p class="sot-orientation">{{localize "SOT.Stage.Reversed"}}</p>{{/if}}
+              {{#if keywords}}<p class="sot-keywords">{{keywords}}</p>{{/if}}
+            {{else}}
+              <p class="sot-name sot-concealed">{{localize "SOT.Stage.Concealed"}}</p>
+            {{/if}}
+          </li>
+        {{/each}}
+      </ol>
+    {{/each}}
+
+    {{#if inspect}}
+      <div class="sot-inspect" role="dialog" aria-modal="false" aria-labelledby="sot-inspect-name">
+        <div class="sot-inspect-art{{#if inspect.reversed}} sot-reversed{{/if}}">
+          <img src="{{inspect.image}}" data-fallback="{{inspect.fallbackImage}}" alt="" width="1024" height="1536">
+        </div>
+        <div class="sot-inspect-text">
+          <p class="sot-position">{{inspect.label}}</p>
+          <h3 id="sot-inspect-name" class="sot-name">{{inspect.name}}</h3>
+          {{#if inspect.reversed}}<p class="sot-orientation">{{localize "SOT.Stage.Reversed"}}</p>{{/if}}
+          {{#if inspect.keywords}}<p class="sot-keywords">{{inspect.keywords}}</p>{{/if}}
+          {{#if inspect.significance}}<p class="sot-significance">{{inspect.significance}}</p>{{/if}}
+          <button type="button" data-action="closeInspect">{{localize "SOT.Stage.CloseInspect"}}</button>
+        </div>
+      </div>
+    {{/if}}
+  {{else}}
+    <p class="sot-empty">{{localize emptyKey}}</p>
+  {{/if}}
+</section>

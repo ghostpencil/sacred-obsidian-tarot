@@ -1,0 +1,9 @@
+{
+  "id": "tarot-spike-mod",
+  "title": "Tarot Slice 0 Spike (disposable, not production)",
+  "description": "Throwaway API probe for the Sacred Obsidian Tarot Slice 0 discovery. Never install in a campaign world.",
+  "version": "0.0.1",
+  "compatibility": { "minimum": "14", "verified": "14.371" },
+  "esmodules": ["spike.mjs"],
+  "socket": true
+}

@@ -1,0 +1,103 @@
+<section class="sot-console" data-status="{{status}}">
+  {{#if deckError}}
+    <p class="sot-warning" role="alert">{{localize "SOT.Console.DeckError"}}</p>
+  {{else if unsafe}}
+    <p class="sot-warning" role="alert">{{localize "SOT.Console.UnsafePermission"}}</p>
+  {{/if}}
+
+  {{#if isIdle}}
+    <div class="form-group">
+      <label for="sot-layout">{{localize "SOT.Console.Spread"}}</label>
+      <select id="sot-layout" name="layoutId" data-rerender>
+        {{#each layouts}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="sot-question">{{localize "SOT.Console.Question"}}</label>
+      <input id="sot-question" name="publicQuestion" type="text" maxlength="{{maxQuestion}}" value="{{draft.publicQuestion}}"
+             placeholder="{{localize "SOT.Console.QuestionPlaceholder"}}" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label for="sot-mode">{{localize "SOT.Console.Mode"}}</label>
+      <select id="sot-mode" name="mode" data-rerender>
+        <option value="random"{{#unless isPrepared}} selected{{/unless}}>{{localize "SOT.Console.ModeRandom"}}</option>
+        <option value="prepared"{{#if isPrepared}} selected{{/if}}>{{localize "SOT.Console.ModePrepared"}}</option>
+      </select>
+    </div>
+    <div class="sot-toggles">
+      <label><input type="checkbox" name="reversalsEnabled" data-rerender{{#if draft.reversalsEnabled}} checked{{/if}}> {{localize "SOT.Console.Reversals"}}</label>
+      <label><input type="checkbox" name="showSignificance"{{#if draft.showSignificance}} checked{{/if}}> {{localize "SOT.Console.ShowSignificance"}}</label>
+      <label><input type="checkbox" name="effectsEnabled"{{#if draft.effectsEnabled}} checked{{/if}}> {{localize "SOT.Console.Effects"}}</label>
+      <label><input type="checkbox" name="soundsEnabled"{{#if draft.soundsEnabled}} checked{{/if}}> {{localize "SOT.Console.Sounds"}}</label>
+    </div>
+
+    {{#if isPrepared}}
+      <fieldset class="sot-prepared">
+        <legend>{{localize "SOT.Console.PreparedHeading"}}</legend>
+        {{#each positions}}
+          <div class="sot-prepared-row">
+            <label for="sot-pick-{{id}}">{{label}}</label>
+            <select id="sot-pick-{{id}}" name="pick-{{id}}" data-pick="{{id}}">
+              <option value="">{{localize "SOT.Console.ChooseCard"}}</option>
+              {{#each cards}}<option value="{{id}}"{{#if selected}} selected{{/if}}{{#if taken}} disabled{{/if}}>{{name}}</option>{{/each}}
+            </select>
+            {{#if @root.draft.reversalsEnabled}}
+              <label class="sot-inline"><input type="checkbox" name="rev-{{id}}"{{#if reversed}} checked{{/if}}> {{localize "SOT.Console.ReversedShort"}}</label>
+            {{/if}}
+          </div>
+        {{/each}}
+      </fieldset>
+    {{/if}}
+
+    <footer class="sot-actions">
+      <button type="button" data-action="begin"{{#if blocked}} disabled{{/if}}>{{localize "SOT.Console.Begin"}}</button>
+    </footer>
+  {{/if}}
+
+  {{#if isControlling}}
+    <h3 class="sot-private-heading">{{localize "SOT.Console.PrivateHeading"}}</h3>
+    <ol class="sot-private-slots">
+      {{#each slots}}
+        <li data-slot-id="{{id}}">
+          <span class="sot-position">{{label}}</span>
+          <span class="sot-name">{{name}}{{#if reversed}} ({{localize "SOT.Stage.Reversed"}}){{/if}}</span>
+          {{#if revealed}}
+            <span class="sot-done">{{localize "SOT.Console.Revealed"}}</span>
+          {{else}}
+            <button type="button" data-action="reveal" data-slot-id="{{id}}">{{localize "SOT.Console.Reveal"}}</button>
+          {{/if}}
+        </li>
+      {{/each}}
+    </ol>
+
+    <fieldset class="sot-clarifier">
+      <legend>{{localize "SOT.Console.ClarifierHeading"}} ({{clarifierCount}}/{{clarifierMax}})</legend>
+      <div class="sot-prepared-row">
+        <select name="clarifierCard" aria-label="{{localize "SOT.Console.ClarifierHeading"}}"{{#unless canClarify}} disabled{{/unless}}>
+          <option value="">{{localize "SOT.Console.ClarifierRandom"}}</option>
+          {{#each remaining}}<option value="{{id}}">{{name}}</option>{{/each}}
+        </select>
+        {{#if reversalsEnabled}}
+          <label class="sot-inline"><input type="checkbox" name="clarifierReversed"{{#unless canClarify}} disabled{{/unless}}> {{localize "SOT.Console.ReversedShort"}}</label>
+        {{/if}}
+        <button type="button" data-action="addClarifier"{{#unless canClarify}} disabled{{/unless}}>{{localize "SOT.Console.AddClarifier"}}</button>
+      </div>
+    </fieldset>
+
+    <footer class="sot-actions">
+      <button type="button" data-action="revealNext"{{#unless hasConcealed}} disabled{{/unless}}>{{localize "SOT.Console.RevealNext"}}</button>
+      <button type="button" data-action="openStage">{{localize "SOT.Console.OpenStage"}}</button>
+      <button type="button" data-action="save"{{#unless hasRevealed}} disabled{{/unless}}>{{localize "SOT.Console.Save"}}</button>
+      <button type="button" data-action="end">{{localize "SOT.Console.End"}}</button>
+    </footer>
+  {{/if}}
+
+  {{#if isDetached}}
+    <p class="sot-notice">{{#if ownedByMe}}{{localize "SOT.Console.DetachedMine"}}{{else}}{{localize "SOT.Console.DetachedOther"}}{{/if}}</p>
+    <footer class="sot-actions">
+      <button type="button" data-action="openStage">{{localize "SOT.Console.OpenStage"}}</button>
+      <button type="button" data-action="save"{{#unless hasRevealed}} disabled{{/unless}}>{{localize "SOT.Console.Save"}}</button>
+      <button type="button" data-action="abandon">{{localize "SOT.Console.Abandon"}}</button>
+    </footer>
+  {{/if}}
+</section>

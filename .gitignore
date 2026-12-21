@@ -1,0 +1,13 @@
+# Built packages are published as GitHub release assets, not committed.
+dist/
+
+# Raw local test output: contains local machine paths. Summaries live in docs/RELEASE_VERIFICATION.md.
+tests/integration/results-*.json
+spike/slice0/results.json
+
+# Offline handoff prototype (design reference only, not part of the module).
+prototype/
+
+node_modules/
+__pycache__/
+*.pyc

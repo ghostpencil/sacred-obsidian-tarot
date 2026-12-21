@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "provenance": "Original deterministic procedural synthesis; no third-party samples. Draft effects not auditioned/mastered by a human.",
+  "cues": [
+    {
+      "id": "ambient-crystal",
+      "file": "ambient-crystal.ogg",
+      "durationSeconds": 24.0,
+      "description": "Seamless soft machine-chapel drone, slow spectral breathing; instrumental texture, no vocals.",
+      "peakDbFSBeforeEncoding": -10.8,
+      "rmsDbFSBeforeEncoding": -19.5
+    },
+    {
+      "id": "deal",
+      "file": "deal.ogg",
+      "durationSeconds": 1.1,
+      "description": "Brief crystal wafer contact and delicate tail.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -22.7
+    },
+    {
+      "id": "reveal",
+      "file": "reveal.ogg",
+      "durationSeconds": 2.2,
+      "description": "Neutral glass-like reveal bloom.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -17.9
+    },
+    {
+      "id": "divine",
+      "file": "divine.ogg",
+      "durationSeconds": 3.5,
+      "description": "Soft cathedral-like bell resonance.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -18.0
+    },
+    {
+      "id": "martial",
+      "file": "martial.ogg",
+      "durationSeconds": 2.4,
+      "description": "Restrained metallic contact and low impact.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -21.8
+    },
+    {
+      "id": "psychic",
+      "file": "psychic.ogg",
+      "durationSeconds": 3.0,
+      "description": "Otherworldly rising spectral vibration.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -16.9
+    },
+    {
+      "id": "corruption",
+      "file": "corruption.ogg",
+      "durationSeconds": 3.2,
+      "description": "Low dissonant granular rumble with no jump scare.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -13.7
+    },
+    {
+      "id": "fate",
+      "file": "fate.ogg",
+      "durationSeconds": 2.7,
+      "description": "Delicate silver crystal chimes.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -21.2
+    },
+    {
+      "id": "death",
+      "file": "death.ogg",
+      "durationSeconds": 3.4,
+      "description": "Hollow low bell and distant fading resonance.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -19.3
+    },
+    {
+      "id": "close",
+      "file": "close.ogg",
+      "durationSeconds": 1.8,
+      "description": "A quiet extinguishing resonance.",
+      "peakDbFSBeforeEncoding": -5.4,
+      "rmsDbFSBeforeEncoding": -19.4
+    }
+  ]
+}

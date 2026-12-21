@@ -1,0 +1,9 @@
+<section class="tarot-spike-stage">
+  <p data-spike="phase">{{phase}}</p>
+  <p data-spike="revision">{{revision}}</p>
+  <ul>
+    {{#each slots}}
+      <li data-slot="{{id}}" data-revealed="{{revealed}}">{{label}}{{#if revealed}} — {{cardId}} ({{orientation}}){{/if}}</li>
+    {{/each}}
+  </ul>
+</section>

@@ -1,0 +1,515 @@
+/* Sacred Obsidian Tarot — every rule is scoped under .sot-window so nothing leaks into Foundry. */
+
+.sot-window {
+  --sot-obsidian: #101019;
+  --sot-indigo: #20243f;
+  --sot-amethyst: #514060;
+  --sot-teal: #527f80;
+  --sot-gold: #a18b60;
+  --sot-silver: #c2cdd4;
+  --sot-teal-text: #7fb0b1; /* lighter teal for small text on the dark ground */
+  --sot-amethyst-text: #a48fb8;
+}
+
+.sot-window .window-content {
+  background: radial-gradient(ellipse at 50% 0%, var(--sot-indigo), var(--sot-obsidian) 70%);
+  color: var(--sot-silver);
+}
+
+.sot-window :is(button, input, select, .sot-card):focus-visible {
+  outline: 2px solid var(--sot-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ stage frame */
+
+.sot-stage {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 100%;
+}
+
+.sot-stage .sot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--sot-teal-text);
+}
+
+.sot-stage .sot-toolbar button {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.sot-stage .sot-toolbar .sot-unlock {
+  margin-right: auto;
+  border-color: var(--sot-gold);
+  color: var(--sot-gold);
+}
+
+.sot-stage .sot-toolbar .sot-volume {
+  flex: 0 0 110px;
+  width: 110px;
+}
+
+.sot-stage .sot-toolbar .sot-motion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.sot-stage .sot-question-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.sot-stage .sot-question {
+  margin: 0;
+  border: 0;
+  max-width: 60rem;
+  text-align: center;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--sot-gold);
+  overflow-wrap: anywhere;
+}
+
+/* A long question is cut to two lines with an ellipsis; the toggle shows it in full. */
+.sot-stage .sot-question.sot-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.sot-stage .sot-question-toggle {
+  width: auto;
+  min-height: 0;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-decoration: underline;
+  color: var(--sot-teal-text);
+  cursor: pointer;
+}
+
+.sot-stage .sot-group-heading {
+  margin: 0.4rem 0 0;
+  padding-top: 0.6rem;
+  border: 0;
+  border-top: 1px solid var(--sot-amethyst);
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sot-amethyst-text);
+}
+
+.sot-stage .sot-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--sot-teal-text);
+}
+
+/* ------------------------------------------------------------------ slots and cards */
+
+.sot-stage .sot-slots {
+  --sot-card-w: 200px;
+  display: grid;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sot-stage .sot-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--sot-card-w);
+  margin: 0;
+  text-align: center;
+}
+
+.sot-stage .sot-card {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--sot-card-w);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 1px solid var(--sot-gold);
+  border-radius: 6px;
+  background: var(--sot-obsidian);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.sot-stage button.sot-card {
+  cursor: zoom-in;
+}
+
+.sot-stage :is(.sot-card, .sot-inspect-art) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+/* The artwork turns; labels and text stay upright. */
+.sot-stage :is(.sot-card, .sot-inspect-art).sot-reversed img {
+  transform: rotate(180deg);
+}
+
+.sot-stage .sot-image-missing img {
+  visibility: hidden;
+}
+
+.sot-stage .sot-slot p {
+  margin: 0;
+  max-width: 100%;
+}
+
+.sot-stage .sot-position {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sot-teal-text);
+}
+
+.sot-stage .sot-name {
+  margin: 0;
+  border: 0;
+  font-size: 1.05rem;
+  color: var(--sot-silver);
+}
+
+.sot-stage .sot-concealed {
+  color: var(--sot-amethyst-text);
+  font-style: italic;
+}
+
+.sot-stage .sot-orientation {
+  font-size: 0.8rem;
+  color: var(--sot-gold);
+}
+
+.sot-stage .sot-keywords {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--sot-silver);
+}
+
+/* Layouts. Text sits under the card for one-row spreads and beside it for the taller spreads,
+   so the whole spread fits a 1280×720 screen without overlap. */
+
+.sot-stage[data-layout="single-omen"] .sot-spread {
+  --sot-card-w: 250px;
+  grid-template-columns: auto;
+}
+
+.sot-stage[data-layout="threefold"] .sot-spread {
+  --sot-card-w: 220px;
+  grid-template-columns: repeat(3, auto);
+}
+
+.sot-stage[data-layout="four-cardinals"] .sot-spread {
+  --sot-card-w: 150px;
+  grid-template-columns: repeat(2, auto);
+  gap: 1rem 2.5rem;
+}
+
+.sot-stage[data-layout="five-card-cross"] .sot-spread {
+  --sot-card-w: 104px;
+  grid-template-columns: repeat(3, auto);
+  grid-template-areas: ". influence ." "past situation future" ". foundation .";
+  gap: 0.6rem 1.5rem;
+}
+
+.sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(1) { grid-area: situation; }
+.sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(2) { grid-area: past; }
+.sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(3) { grid-area: future; }
+.sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(4) { grid-area: influence; }
+.sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(5) { grid-area: foundation; }
+
+.sot-stage:is([data-layout="four-cardinals"], [data-layout="five-card-cross"]) .sot-spread .sot-slot {
+  display: grid;
+  grid-template-columns: var(--sot-card-w) 170px;
+  grid-auto-rows: min-content;
+  align-content: center;
+  column-gap: 0.75rem;
+  width: auto;
+  text-align: left;
+}
+
+.sot-stage:is([data-layout="four-cardinals"], [data-layout="five-card-cross"]) .sot-spread .sot-card {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+}
+
+.sot-stage:is([data-layout="four-cardinals"], [data-layout="five-card-cross"]) .sot-spread .sot-slot p {
+  grid-column: 2;
+}
+
+.sot-stage .sot-clarifiers {
+  --sot-card-w: 120px;
+  grid-template-columns: repeat(3, auto);
+}
+
+/* Narrow windows: one orderly column in spread order, labels kept. */
+@container (max-width: 700px) {
+  .sot-stage[data-layout] .sot-slots {
+    --sot-card-w: 130px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    justify-content: stretch;
+  }
+  .sot-stage[data-layout] .sot-spread > .sot-slot { grid-area: auto; }
+  .sot-stage[data-layout] .sot-slots .sot-slot {
+    display: grid;
+    grid-template-columns: var(--sot-card-w) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: center;
+    column-gap: 0.75rem;
+    width: auto;
+    text-align: left;
+  }
+  .sot-stage[data-layout] .sot-slots .sot-card { grid-column: 1; grid-row: 1 / span 6; }
+  .sot-stage[data-layout] .sot-slots .sot-slot p { grid-column: 2; }
+}
+
+/* ------------------------------------------------------------------ inspect */
+
+.sot-stage .sot-inspect {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: rgb(16 16 25 / 96%);
+}
+
+.sot-stage .sot-inspect-art {
+  flex: 0 1 auto;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--sot-gold);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sot-stage .sot-inspect-text {
+  flex: 0 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sot-stage .sot-inspect-text p,
+.sot-stage .sot-inspect-text h3 {
+  margin: 0;
+}
+
+.sot-stage .sot-inspect-text .sot-name {
+  font-size: 1.6rem;
+  color: var(--sot-gold);
+}
+
+.sot-stage .sot-significance {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.sot-stage .sot-inspect-text button {
+  align-self: flex-start;
+  width: auto;
+  margin-top: 0.5rem;
+}
+
+@container (max-width: 700px) {
+  .sot-stage .sot-inspect {
+    flex-direction: column;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  .sot-stage .sot-inspect-art { height: auto; width: min(100%, 300px); }
+}
+
+/* ------------------------------------------------------------------ one-shot effects
+   Classes are added by script only for a live change, and never when motion is reduced. */
+
+.sot-stage [data-family="divine"] { --sot-accent: #c9a961; }
+.sot-stage [data-family="martial"] { --sot-accent: #b5653a; }
+.sot-stage [data-family="psychic"] { --sot-accent: #8a6fd1; }
+.sot-stage [data-family="corruption"] { --sot-accent: #8e2333; }
+.sot-stage [data-family="fate"] { --sot-accent: #c2cdd4; }
+.sot-stage [data-family="death"] { --sot-accent: #8fa7b3; }
+
+@keyframes sot-deal {
+  from { opacity: 0; transform: translateY(-18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sot-flip {
+  0% { transform: perspective(900px) rotateY(90deg); }
+  100% { transform: perspective(900px) rotateY(0deg); }
+}
+
+@keyframes sot-aura {
+  0% { box-shadow: 0 0 0 0 transparent; }
+  30% { box-shadow: 0 0 26px 6px var(--sot-accent, var(--sot-gold)); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes sot-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sot-stage .sot-anim-deal {
+  animation: sot-deal 600ms ease-out both;
+  animation-delay: calc(var(--sot-i, 0) * 120ms);
+}
+
+.sot-stage .sot-anim-reveal .sot-card {
+  animation: sot-flip 550ms ease-out both, sot-aura 900ms ease-out 200ms both;
+}
+
+.sot-stage .sot-anim-reveal p {
+  animation: sot-fade-in 500ms ease-out 450ms both;
+}
+
+.sot-stage.sot-reduced :is(.sot-anim-deal, .sot-anim-reveal, .sot-anim-reveal *) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sot-stage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ GM console */
+
+.sot-console {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sot-console .sot-warning,
+.sot-console .sot-notice {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sot-gold);
+  border-radius: 4px;
+}
+
+.sot-console .sot-toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.75rem;
+}
+
+.sot-console .sot-toggles label,
+.sot-console .sot-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sot-console fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--sot-amethyst);
+  border-radius: 4px;
+}
+
+.sot-console legend {
+  padding: 0 0.3rem;
+  font-size: 0.8rem;
+  color: var(--sot-gold);
+}
+
+.sot-console .sot-prepared-row {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sot-console .sot-clarifier .sot-prepared-row {
+  grid-template-columns: 1fr auto auto;
+}
+
+.sot-console .sot-prepared-row button {
+  width: auto;
+}
+
+.sot-console .sot-private-heading {
+  margin: 0;
+  border: 0;
+  font-size: 0.85rem;
+  color: var(--sot-gold);
+}
+
+.sot-console .sot-private-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sot-console .sot-private-slots li {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 5.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.sot-console .sot-position {
+  font-size: 0.8rem;
+  color: var(--sot-teal-text);
+}
+
+.sot-console .sot-done {
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--sot-amethyst-text);
+}
+
+.sot-console .sot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sot-console .sot-actions button {
+  flex: 1 1 auto;
+}

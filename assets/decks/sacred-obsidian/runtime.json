@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "note": "Runtime derivatives of the approved PNGs. Originals are unchanged and remain the fallback.",
+  "format": "webp",
+  "quality": 88,
+  "sourceBytes": 68944611,
+  "derivativeBytes": 9504952,
+  "derivatives": {
+    "cards/card-back.png": "runtime/card-back.webp",
+    "cards/the-emperor.png": "runtime/the-emperor.webp",
+    "cards/the-fool.png": "runtime/the-fool.webp",
+    "cards/the-psyker.png": "runtime/the-psyker.webp",
+    "cards/the-saint.png": "runtime/the-saint.webp",
+    "cards/the-inquisitor.png": "runtime/the-inquisitor.webp",
+    "cards/the-confessor.png": "runtime/the-confessor.webp",
+    "cards/the-oath.png": "runtime/the-oath.webp",
+    "cards/the-crusader.png": "runtime/the-crusader.webp",
+    "cards/the-astartes.png": "runtime/the-astartes.webp",
+    "cards/the-hermit.png": "runtime/the-hermit.webp",
+    "cards/the-wheel-of-fate.png": "runtime/the-wheel-of-fate.webp",
+    "cards/the-judge.png": "runtime/the-judge.webp",
+    "cards/the-martyr.png": "runtime/the-martyr.webp",
+    "cards/the-reaper.png": "runtime/the-reaper.webp",
+    "cards/the-alchemist.png": "runtime/the-alchemist.webp",
+    "cards/the-daemon.png": "runtime/the-daemon.webp",
+    "cards/the-fallen-spire.png": "runtime/the-fallen-spire.webp",
+    "cards/the-astronomican.png": "runtime/the-astronomican.webp",
+    "cards/the-warp.png": "runtime/the-warp.webp",
+    "cards/the-golden-dawn.png": "runtime/the-golden-dawn.webp",
+    "cards/the-harbinger.png": "runtime/the-harbinger.webp",
+    "cards/the-imperium.png": "runtime/the-imperium.webp"
+  }
+}

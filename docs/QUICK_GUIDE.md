@@ -1,0 +1,60 @@
+# Sacred Obsidian — The Emperor's Tarot: quick guide
+
+For the GM running readings, and for players watching them. The module adds a reading ceremony
+only: it changes no scenes, tokens, actors, rules or Foundry's own sound settings.
+
+## Install and switch on (GM)
+
+1. Install the module (from its manifest URL, or by unpacking the ZIP into `Data/modules/`).
+2. In the world: **Game Settings → Manage Modules**, tick **Sacred Obsidian — The Emperor's Tarot**, save. Foundry reloads.
+3. Leave **Configure Permissions → Modify Configuration Settings** limited to Assistant GM and above (Foundry's default). If players are allowed to change world settings, the console refuses to start readings and says why.
+4. Optional: in **Configure Settings → Sacred Obsidian**, set **When a reading ends** to *Ask each time* (default), *Always save to the journal* or *Never save*.
+
+## Run a reading (GM or Assistant GM)
+
+1. Press **Shift+G**, or open the **Token Controls** group in the left toolbar and click the **eye** icon (*Sacred Obsidian: GM Console*).
+2. Choose a **Spread**. The default is **Four Cardinals** (Preeminent Cardinal, Signifier, Opposition, Final Signifier). You can also pick Single Omen, Threefold or Five-Card Cross.
+3. Type a **Question or title** if you want one. Players see it.
+4. Choose how the cards are drawn:
+   - **Random** shuffles a fresh deck.
+   - **Prepared** lets you choose a card for each position, and optionally mark it reversed. A card chosen for one position is greyed out in the others.
+   Players never see which you chose, or that you prepared anything.
+5. Optional: **Allow reversed cards**; turn off **Show keywords and significance**, **Visual effects** or **Sounds**.
+6. Click **Begin Reading** and confirm. Every player's stage opens with the cards face down.
+7. Turn cards over with **Reveal** on a position, or **Reveal Next** to go in spread order. Only you can see the private order in the console.
+8. **Add Clarifier** deals up to three extra face-down cards from the unused deck. Choose a specific card or leave it random.
+9. **Save Reading** writes the revealed cards to a journal entry that players can read. Saving again updates the same entry.
+10. **End Reading** clears the table for everyone, revealed cards included; afterwards only a saved journal entry keeps them. What you are offered depends on **When a reading ends**:
+    - *Ask each time*: **Save and End** or **End without Saving**.
+    - *Always save*: **Save and End** only.
+    - *Never save*: **End Reading** only.
+    Cards that were never revealed are never shown or saved.
+
+Interpretation is yours. The module shows the approved card names, keywords and significances and nothing more.
+
+### If something goes wrong
+
+- **You reloaded or lost connection mid-reading.** The players still see the table, but the hidden order lived only in your browser and is gone. The console says so and offers **Save Reading** (what was revealed) and **Abandon Reading** (clears the table without revealing anything; it follows the same save preference as End). The reading cannot be resumed.
+- **The GM running the reading has left.** Another GM sees *Another GM is conducting this reading* and can **Abandon Reading** to clear it.
+- **Two GMs act at the same moment.** Every screen settles on whatever the server kept. If your action was overruled, the console simply shows the new state.
+
+## Watch a reading (players)
+
+- The stage opens by itself when a reading begins. Close it whenever you like. To reopen it, press **Shift+O**, or click the **gem** icon (*Sacred Obsidian: Reopen Reading*) in the Token Controls group. Closing it affects only you.
+- If your browser holds sound back, click **Enable Sound** once.
+- Your own controls at the top of the stage are mute, volume and **Reduce motion**. They affect only your screen and never change Foundry's own volume settings.
+- Click (or press Enter on) a revealed card to see it larger with its significance. Escape closes it.
+
+## No active scene?
+
+Foundry ignores toolbar clicks while no scene is active, so the eye and gem buttons do nothing then. Use the shortcuts instead: **Shift+G** for the GM console, **Shift+O** to reopen the stage. A reading the GM begins still appears for everyone. Shortcuts can be changed in **Configure Controls**. If you prefer a hotbar button, make a **Script** macro:
+
+- GM console: `game.modules.get("sacred-obsidian-tarot").api.openConsole()`
+- Reopen the stage (players): `game.modules.get("sacred-obsidian-tarot").api.openStage()`
+
+## Switching it off or removing it
+
+1. **End or abandon any reading first.**
+2. Untick the module in **Manage Modules**. Saved reading journals remain ordinary journal entries and stay readable without the module.
+3. If you switch it off mid-reading anyway, nothing is lost. When you switch it back on, players see that reading again, and the console offers **Abandon Reading** to clear it.
+4. Uninstalling removes only the module's own files. Its two world settings (the public table, which holds no cards once a reading has ended, and the save preference) stay in the world database and are ignored while the module is off.

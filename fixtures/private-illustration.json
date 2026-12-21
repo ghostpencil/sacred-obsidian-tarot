@@ -1,0 +1,13 @@
+{
+  "_note":"Synthetic GM in-memory state only; NEVER write to shared state, log, journal, socket or public template.",
+  "sessionId":"example-reading-001",
+  "controllerId":"example-gm-001",
+  "mode":"prepared",
+  "reversalsEnabled":true,
+  "selected":[
+    {"slotId":"s1","cardId":"the-inquisitor","orientation":"upright"},
+    {"slotId":"s2","cardId":"the-daemon","orientation":"reversed"},
+    {"slotId":"s3","cardId":"the-fallen-spire","orientation":"upright"},
+    {"slotId":"s4","cardId":"the-astronomican","orientation":"upright"}
+  ]
+}
