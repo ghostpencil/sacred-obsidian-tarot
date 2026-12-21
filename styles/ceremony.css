@@ -23,13 +23,30 @@
 
 /* ------------------------------------------------------------------ stage frame */
 
+/* The window never scrolls as a whole: the toolbar stays put, the table below it scrolls when
+   the reading outgrows the window, and the enlarged view covers the visible area. */
+.sot-stage-window .window-content {
+  overflow: hidden;
+}
+
 .sot-stage {
   position: relative;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  min-height: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.sot-stage .sot-table {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
 }
 
 .sot-stage .sot-toolbar {
@@ -179,9 +196,12 @@
   visibility: hidden;
 }
 
-.sot-stage .sot-slot p {
-  margin: 0;
-  max-width: 100%;
+.sot-stage .sot-revealable {
+  cursor: pointer;
+}
+
+.sot-stage .sot-revealable:hover {
+  box-shadow: 0 0 10px 2px var(--sot-gold);
 }
 
 .sot-stage .sot-position {
@@ -199,9 +219,15 @@
   color: var(--sot-silver);
 }
 
-.sot-stage .sot-concealed {
-  color: var(--sot-amethyst-text);
-  font-style: italic;
+/* Under a card: the name only, wrapped to the card's width; empty for a face-down card but
+   kept one line tall so rows stay aligned. */
+.sot-stage .sot-slot .sot-name {
+  min-height: 1.3em;
+  max-width: 100%;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .sot-stage .sot-orientation {
@@ -215,8 +241,8 @@
   color: var(--sot-silver);
 }
 
-/* Layouts. Text sits under the card for one-row spreads and beside it for the taller spreads,
-   so the whole spread fits a 1280×720 screen without overlap. */
+/* Layouts. Only the name sits under each card, so a spread is as wide as its cards; the table
+   scrolls if the window is smaller than the reading. */
 
 .sot-stage[data-layout="single-omen"] .sot-spread {
   --sot-card-w: 250px;
@@ -229,16 +255,16 @@
 }
 
 .sot-stage[data-layout="four-cardinals"] .sot-spread {
-  --sot-card-w: 150px;
+  --sot-card-w: 138px;
   grid-template-columns: repeat(2, auto);
-  gap: 1rem 2.5rem;
+  gap: 0.8rem 2.5rem;
 }
 
 .sot-stage[data-layout="five-card-cross"] .sot-spread {
-  --sot-card-w: 104px;
+  --sot-card-w: 96px;
   grid-template-columns: repeat(3, auto);
   grid-template-areas: ". influence ." "past situation future" ". foundation .";
-  gap: 0.6rem 1.5rem;
+  gap: 0.5rem 1.5rem;
 }
 
 .sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(1) { grid-area: situation; }
@@ -247,50 +273,20 @@
 .sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(4) { grid-area: influence; }
 .sot-stage[data-layout="five-card-cross"] .sot-spread > :nth-child(5) { grid-area: foundation; }
 
-.sot-stage:is([data-layout="four-cardinals"], [data-layout="five-card-cross"]) .sot-spread .sot-slot {
-  display: grid;
-  grid-template-columns: var(--sot-card-w) 170px;
-  grid-auto-rows: min-content;
-  align-content: center;
-  column-gap: 0.75rem;
-  width: auto;
-  text-align: left;
-}
-
-.sot-stage:is([data-layout="four-cardinals"], [data-layout="five-card-cross"]) .sot-spread .sot-card {
-  grid-column: 1;
-  grid-row: 1 / span 6;
-}
-
-.sot-stage:is([data-layout="four-cardinals"], [data-layout="five-card-cross"]) .sot-spread .sot-slot p {
-  grid-column: 2;
-}
-
 .sot-stage .sot-clarifiers {
   --sot-card-w: 120px;
   grid-template-columns: repeat(3, auto);
 }
 
-/* Narrow windows: one orderly column in spread order, labels kept. */
+/* Narrow windows: smaller cards that wrap in spread order, never wider than the window. */
 @container (max-width: 700px) {
   .sot-stage[data-layout] .sot-slots {
-    --sot-card-w: 130px;
-    grid-template-columns: minmax(0, 1fr);
+    --sot-card-w: 110px;
+    grid-template-columns: repeat(auto-fit, var(--sot-card-w));
     grid-template-areas: none;
-    justify-content: stretch;
+    gap: 0.6rem 1rem;
   }
   .sot-stage[data-layout] .sot-spread > .sot-slot { grid-area: auto; }
-  .sot-stage[data-layout] .sot-slots .sot-slot {
-    display: grid;
-    grid-template-columns: var(--sot-card-w) minmax(0, 1fr);
-    grid-auto-rows: min-content;
-    align-content: center;
-    column-gap: 0.75rem;
-    width: auto;
-    text-align: left;
-  }
-  .sot-stage[data-layout] .sot-slots .sot-card { grid-column: 1; grid-row: 1 / span 6; }
-  .sot-stage[data-layout] .sot-slots .sot-slot p { grid-column: 2; }
 }
 
 /* ------------------------------------------------------------------ inspect */

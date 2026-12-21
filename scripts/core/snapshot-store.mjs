@@ -5,18 +5,7 @@
 // that pass strict validation, and only ever moves forward in revision.
 
 import { isNewerSnapshot, validatePublicSnapshot } from "./public-projection.mjs";
-import { deepFreeze, isPlainObject, isRevision } from "./util.mjs";
-
-/** Structural equality of two JSON-like values, ignoring object key order. */
-function sameContent(a, b) {
-  if (a === b) return true;
-  if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((v, i) => sameContent(v, b[i]));
-  if (isPlainObject(a) && isPlainObject(b)) {
-    const keys = Object.keys(a);
-    return keys.length === Object.keys(b).length && keys.every((k) => Object.hasOwn(b, k) && sameContent(a[k], b[k]));
-  }
-  return false;
-}
+import { deepFreeze, isPlainObject, isRevision, sameContent } from "./util.mjs";
 
 export function createSnapshotStore({ readRaw, writeRaw, deck }) {
   let current = null;

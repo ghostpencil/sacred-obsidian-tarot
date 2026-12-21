@@ -1,6 +1,6 @@
 # Project status — resume here
 
-Last updated: 2026-12-20, v0.1.0 published on GitHub. Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
+Last updated: 2026-12-21. v0.1.0 published on GitHub; **v0.1.1 built locally and not yet published** (awaiting owner approval). Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
 
 ## Where things stand
 
@@ -14,7 +14,16 @@ Last updated: 2026-12-20, v0.1.0 published on GitHub. Read this first in a new s
 
 Verified on Foundry **14.371** self-hosted, in headless Chromium 156, Firefox 150 and WebKit 26.4 (non-audio only), plus one earlier manual pass in real Chrome 159. Foundry installed the module from the public GitHub manifest URL and the probes pass on that copy. **Nothing has been run on The Forge**, which is the real target.
 
-Last results: 137 unit tests; slice2 29/29, slice3 49/49, long-question 8/8 and slice4 25/25 in Chromium; the same in Firefox (slice4 24/24); GitHub-installed copy slice3 49/49 and slice4 25/25. Details in `docs/RELEASE_VERIFICATION.md`.
+Last results (0.1.1, 2026-12-21): 150 unit tests; slice2 29/29, slice3 50/50, long-question 8/8 and slice4 33/33 (12 races) in Chromium; the same in Firefox (slice4 32/32); a manual pass in real Chrome. 0.1.0 results are in `docs/RELEASE_VERIFICATION.md`.
+
+## 0.1.1 changes (owner's first table test, 2026-12-21)
+
+- **Console close button fixed.** `#run` disabled every button in the window, header included, and the re-render never redraws the header. It now disables only `.sot-console` buttons and re-enables them in `finally`.
+- **Click to reveal** (owner decision): the conducting GM's face-down stage cards are buttons (`revealCard` → `controller.reveal`). `controller.controls(sessionId)` is true from the moment a step is being published, because the stage renders during the write, before control is adopted.
+- **Names only under cards** (owner decision). Position is in `data-label`, the tooltip and the enlarged view; orientation, keywords and significance are in the enlarged view. `.sot-table` is the scroll area (`PARTS.scrollable` keeps its position across reveals); the toolbar and enlarged view stay fixed. Narrow windows wrap smaller cards.
+- **Resume** (owner decisions: this GM browser only; keep every step automatically). `scripts/foundry/private-keep.mjs` stores the private state in `localStorage` (`sacred-obsidian-tarot.private.<world>.<user>`). The controller saves `[previous, next]` before each write and `[next]` after it, so a crash mid-write still resumes. It resumes only if the kept state projects to exactly what the table shows, and forgets the copy on End, Abandon, or when another GM ends the reading. Ready auto-resumes; the detached console also has a Resume button.
+- **Finding, 2026-12-21, Foundry 14.371:** a player's client received a GM-only (`ownership.default: 0`) journal entry with its flags, and a GM's `scope: "user"` setting, both at world load and via a `Setting` `get` socket request. Nothing private may be stored in any Foundry document or setting.
+- **Race fix:** when an Abandon and a newer Reveal arrive back to back, the stage's close finished after the reopen. Live changes are now handled one at a time, and reopening waits for a pending close. This was the first live occurrence of "Reveal reaches the server last".
 
 ## Slice 4 changes
 
@@ -45,6 +54,7 @@ Git identity for this repo is set locally to the GitHub no-reply address. Keep i
 - Use the Claude in Chrome extension for local visual checks alongside the scripted probes.
 - Hosting: public GitHub repo `ghostpencil/sacred-obsidian-tarot` with release assets. Licence: MIT for code, `assets/` all rights reserved. Commits use the GitHub no-reply email. Public repo leaves out raw test logs, spike results, the prototype and `dist/`; the GM's first name is not used in public docs. Publish as is, despite Warhammer 40,000 terms in card names (README disclaims affiliation).
 - No-scene launcher: yes (keyboard shortcuts). Keep the PNGs in the package. End clears the table, saving per GM preference.
+- 2026-12-21: only the card name under each card; scroll when the reading outgrows the window; GM can click a face-down card to reveal it; a reading in progress is kept automatically in the GM's own browser and resumes there, including in a later session.
 
 ## Open questions for the owner
 
@@ -54,7 +64,7 @@ Git identity for this repo is set locally to the GitHub no-reply address. Keep i
 
 ## Not yet tested
 
-Forge install and behaviour (manifest URL is ready); Safari; audible audio; real remote-network timing; upgrading from 0.1.0 to a later version; a live race where the Reveal (not the Abandon) reaches the server last (unit-tested only).
+Forge install and behaviour (manifest URL is ready); Safari; audible audio; real remote-network timing; upgrading from 0.1.0 to 0.1.1 through Foundry's Update button; resume across a real server restart (tested across page reloads only).
 
 ## How to run things
 

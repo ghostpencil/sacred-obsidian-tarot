@@ -77,7 +77,7 @@ const stage = (c) => ev(c, () => {
     slots: [...el.querySelectorAll(".sot-slot")].map((li) => ({
       id: li.dataset.slotId,
       revealed: li.dataset.revealed,
-      label: li.querySelector(".sot-position")?.textContent,
+      label: li.dataset.label,
       name: li.querySelector(".sot-name")?.textContent,
       img: li.querySelector("img")?.getAttribute("src")?.split("/").pop(),
       reversed: li.querySelector(".sot-card").classList.contains("sot-reversed")
@@ -289,7 +289,10 @@ try {
   check("A13b", "GM reveals a chosen slot out of order; the middle slot stays concealed", snap5.slots.map((s) => s.revealed).join() === "true,false,true" && Object.keys(snap5.slots[1]).sort().join() === "id,label,revealed", { slots: snap5.slots.map((s) => s.revealed) });
   const concealedCardName = (await gmConsole(gm)).privateNames[1].replace(/ \(Reversed\)$/, "");
 
-  // ------------------------------------------------------------ A25 GM reload
+  // ------------------------------------------------------------ A25 GM reload without a kept copy
+  // Since 0.1.1 a reload in the same browser resumes (slice4 F04). Here the browser's kept copy is
+  // removed first: the case of a GM on another computer, or one who cleared browser data.
+  await ev(gm, (id) => Object.keys(localStorage).filter((k) => k.startsWith(`${id}.private.`)).forEach((k) => localStorage.removeItem(k)), ID);
   await gm.page.reload();
   await gm.page.waitForFunction((id) => globalThis.game?.ready === true && !!game.modules.get(id)?.api, ID, { timeout: 90000 });
   await settle(1500);

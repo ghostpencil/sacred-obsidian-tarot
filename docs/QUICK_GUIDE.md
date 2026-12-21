@@ -21,7 +21,7 @@ only: it changes no scenes, tokens, actors, rules or Foundry's own sound setting
    Players never see which you chose, or that you prepared anything.
 5. Optional: **Allow reversed cards**; turn off **Show keywords and significance**, **Visual effects** or **Sounds**.
 6. Click **Begin Reading** and confirm. Every player's stage opens with the cards face down.
-7. Turn cards over with **Reveal** on a position, or **Reveal Next** to go in spread order. Only you can see the private order in the console.
+7. Turn cards over by clicking a face-down card on your stage, with **Reveal** on a position in the console, or with **Reveal Next** to go in spread order. Only you can see the private order in the console.
 8. **Add Clarifier** deals up to three extra face-down cards from the unused deck. Choose a specific card or leave it random.
 9. **Save Reading** writes the revealed cards to a journal entry that players can read. Saving again updates the same entry.
 10. **End Reading** clears the table for everyone, revealed cards included; afterwards only a saved journal entry keeps them. What you are offered depends on **When a reading ends**:
@@ -34,7 +34,8 @@ Interpretation is yours. The module shows the approved card names, keywords and 
 
 ### If something goes wrong
 
-- **You reloaded or lost connection mid-reading.** The players still see the table, but the hidden order lived only in your browser and is gone. The console says so and offers **Save Reading** (what was revealed) and **Abandon Reading** (clears the table without revealing anything; it follows the same save preference as End). The reading cannot be resumed.
+- **You reloaded, crashed or came back for the next session.** In the same browser on the same computer, the reading resumes by itself with its hidden cards; a notice says so. The cards are kept only in that browser, never in the world, so players cannot read them. Clearing that browser's site data discards the copy.
+- **You opened the world from another computer or browser.** That browser has no copy of the hidden cards. The console says so and offers **Save Reading** (what was revealed) and **Abandon Reading** (clears the table without revealing anything; it follows the same save preference as End). Go back to the original browser to carry on instead.
 - **The GM running the reading has left.** Another GM sees *Another GM is conducting this reading* and can **Abandon Reading** to clear it.
 - **Two GMs act at the same moment.** Every screen settles on whatever the server kept. If your action was overruled, the console simply shows the new state.
 
@@ -43,7 +44,8 @@ Interpretation is yours. The module shows the approved card names, keywords and 
 - The stage opens by itself when a reading begins. Close it whenever you like. To reopen it, press **Shift+O**, or click the **gem** icon (*Sacred Obsidian: Reopen Reading*) in the Token Controls group. Closing it affects only you.
 - If your browser holds sound back, click **Enable Sound** once.
 - Your own controls at the top of the stage are mute, volume and **Reduce motion**. They affect only your screen and never change Foundry's own volume settings.
-- Click (or press Enter on) a revealed card to see it larger with its significance. Escape closes it.
+- Each revealed card shows its name underneath; hover over a card to see its position. Click (or press Enter on) a revealed card to see it larger with its position, orientation, keywords and significance. Escape closes it.
+- If the reading is bigger than the window, scroll the table.
 
 ## No active scene?
 
@@ -56,5 +58,5 @@ Foundry ignores toolbar clicks while no scene is active, so the eye and gem butt
 
 1. **End or abandon any reading first.**
 2. Untick the module in **Manage Modules**. Saved reading journals remain ordinary journal entries and stay readable without the module.
-3. If you switch it off mid-reading anyway, nothing is lost. When you switch it back on, players see that reading again, and the console offers **Abandon Reading** to clear it.
+3. If you switch it off mid-reading anyway, nothing is lost. When you switch it back on, players see that reading again. In the browser that ran it, it resumes; elsewhere the console offers **Abandon Reading** to clear it.
 4. Uninstalling removes only the module's own files. Its two world settings (the public table, which holds no cards once a reading has ended, and the save preference) stay in the world database and are ignored while the module is off.

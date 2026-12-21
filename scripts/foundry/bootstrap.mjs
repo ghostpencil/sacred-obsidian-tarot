@@ -14,6 +14,7 @@ import { canControl } from "./authority.mjs";
 import { CONSOLE_APP_ID, DECK_PATH, MODULE_ID, STAGE_APP_ID, TEMPLATES } from "./constants.mjs";
 import { registerGmSettings } from "./gm-settings.mjs";
 import { getPrefs, onPrefsChange, registerPrefsSetting } from "./prefs-store.mjs";
+import { createPrivateKeep } from "./private-keep.mjs";
 import { createPublicStateStore, registerPublicStateSetting } from "./public-state-store.mjs";
 
 // Module-scope only: deliberately not placed on `game`, `window` or the module API, because the
@@ -35,9 +36,24 @@ const runtime = {
 const instance = (id) => foundry.applications.instances.get(id);
 const soundsOn = () => runtime.store?.current?.phase === "active" && runtime.store.current.presentation.soundsEnabled;
 
+// A close in progress. Two GMs acting at once can deliver an End and then a newer active value
+// back to back; reopening while the window is still closing would be undone by that close.
+let stageClosing = null;
+
+function closeStage() {
+  const stage = instance(STAGE_APP_ID);
+  if (!stage) return Promise.resolve();
+  const closing = Promise.resolve(stage.close()).catch(() => {}).finally(() => {
+    if (stageClosing === closing) stageClosing = null;
+  });
+  stageClosing = closing;
+  return closing;
+}
+
 /** Open (or focus) the shared stage. Resolves once it has rendered. */
 async function openStage(effect = null) {
   if (!runtime.Stage) return null;
+  if (stageClosing) await stageClosing;
   const app = instance(STAGE_APP_ID) ?? new runtime.Stage();
   if (effect) app.queueEffect(effect);
   await app.render({ force: true });
@@ -79,7 +95,7 @@ async function onLiveChange({ snapshot, previous }) {
     // Ended or abandoned: clear the table on every client and silence our own audio.
     await runtime.audio.stopAll();
     if (wasWatching) runtime.audio.playCue(plan.cue);
-    stage?.close();
+    await closeStage();
   } else if (previous?.phase !== "active" || previous.sessionId !== snapshot.sessionId) {
     // A new reading has begun: everyone gets the stage.
     await openStage(plan.effect);
@@ -125,8 +141,13 @@ Hooks.once("ready", async () => {
 
   runtime.audio = createAudioDirector({ getPrefs });
   runtime.store = createPublicStateStore(runtime.deck);
+  // One change at a time, in the order the server delivered them: an End followed at once by a
+  // newer active value must close and then reopen, never the other way round.
+  let changes = Promise.resolve();
   runtime.store.subscribe((change) => {
-    onLiveChange(change).catch((err) => console.error("Sacred Obsidian Tarot | could not update the stage", err));
+    changes = changes
+      .then(() => onLiveChange(change))
+      .catch((err) => console.error("Sacred Obsidian Tarot | could not update the stage", err));
   });
 
   onPrefsChange(() => {
@@ -152,9 +173,15 @@ Hooks.once("ready", async () => {
       store: runtime.store,
       deck: runtime.deck,
       userId: game.user.id,
+      keep: createPrivateKeep(),
       newSessionId: () => foundry.utils.randomID(16)
     });
     runtime.Console = defineGmController(runtime);
+    // This browser kept the reading on the table: take it back quietly after a reload.
+    if (runtime.controller.canResume()) {
+      const resumed = await runtime.controller.resume();
+      if (resumed.ok) ui.notifications.info(game.i18n.localize("SOT.Console.Resumed"));
+    }
   }
 
   // Late join or reload during a reading: show the current table quietly (no cue, no effect).

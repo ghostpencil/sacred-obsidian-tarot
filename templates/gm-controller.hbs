@@ -95,6 +95,7 @@
   {{#if isDetached}}
     <p class="sot-notice">{{#if ownedByMe}}{{localize "SOT.Console.DetachedMine"}}{{else}}{{localize "SOT.Console.DetachedOther"}}{{/if}}</p>
     <footer class="sot-actions">
+      {{#if canResume}}<button type="button" data-action="resume">{{localize "SOT.Console.Resume"}}</button>{{/if}}
       <button type="button" data-action="openStage">{{localize "SOT.Console.OpenStage"}}</button>
       <button type="button" data-action="save"{{#unless hasRevealed}} disabled{{/unless}}>{{localize "SOT.Console.Save"}}</button>
       <button type="button" data-action="abandon">{{localize "SOT.Console.Abandon"}}</button>

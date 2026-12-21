@@ -5,7 +5,7 @@
 import { DEFAULT_LAYOUT_ID, LAYOUTS, MAX_CLARIFIERS, getLayout } from "../core/layouts.mjs";
 import { MAX_QUESTION_LENGTH, remainingCardIds } from "../core/ceremony-machine.mjs";
 import { playersCanWriteSettings } from "../foundry/authority.mjs";
-import { CONSOLE_APP_ID, TEMPLATES } from "../foundry/constants.mjs";
+import { CONSOLE_APP_ID, STAGE_APP_ID, TEMPLATES } from "../foundry/constants.mjs";
 import { saveReading } from "../foundry/journal-archive.mjs";
 import { getEndSavePreference } from "../foundry/gm-settings.mjs";
 import { endChoices } from "../core/end-policy.mjs";
@@ -45,6 +45,7 @@ export function defineGmController(runtime) {
         save: GmController.#onSave,
         end: GmController.#onEnd,
         abandon: GmController.#onAbandon,
+        resume: GmController.#onResume,
         openStage: () => runtime.openStage()
       }
     };
@@ -75,7 +76,8 @@ export function defineGmController(runtime) {
         draft,
         isPrepared: draft.mode === "prepared",
         layouts: LAYOUTS.map((l) => ({ id: l.id, name: l.name, selected: l.id === draft.layoutId })),
-        hasRevealed: snapshot?.phase === "active" && snapshot.slots.some((s) => s.revealed)
+        hasRevealed: snapshot?.phase === "active" && snapshot.slots.some((s) => s.revealed),
+        canResume: status.phase === "detached" && controller.canResume()
       };
       if (context.isIdle && context.isPrepared && deck) {
         const layout = getLayout(draft.layoutId);
@@ -174,15 +176,21 @@ export function defineGmController(runtime) {
       };
     }
 
-    /** Run one command with every button disabled until it is confirmed. */
+    /**
+     * Run one command with the console's own buttons disabled until it is confirmed. The window
+     * header (close, menu) is left alone: the render below never redraws it, so disabling it
+     * there would leave the window impossible to close.
+     */
     async #run(command) {
-      const buttons = [...this.element.querySelectorAll("button")];
+      const buttons = [...this.element.querySelectorAll(".sot-console button:not(:disabled)")];
       buttons.forEach((b) => { b.disabled = true; });
       let result;
       try {
         result = await command();
       } catch (err) {
         result = { ok: false, message: err?.message ?? String(err) };
+      } finally {
+        buttons.forEach((b) => { b.disabled = false; });
       }
       if (!result.ok) {
         const detail = result.errors?.map((e) => e.message).join(" ") || result.message;
@@ -222,6 +230,13 @@ export function defineGmController(runtime) {
       // An explicit card takes the chosen orientation; a random card draws its own.
       const orientation = cardId ? (reversed ? "reversed" : "upright") : undefined;
       await this.#run(() => runtime.controller.addClarifier({ cardId, orientation }));
+    }
+
+    static async #onResume() {
+      const result = await this.#run(() => runtime.controller.resume());
+      // Face-down cards on this GM's stage become clickable once control is back.
+      const stage = foundry.applications.instances.get(STAGE_APP_ID);
+      if (result.ok && stage?.rendered) stage.render();
     }
 
     static async #onSave() {

@@ -130,7 +130,7 @@ export const stage = (c) => ev(c, (sel) => {
     empty: text(el, ".sot-empty"),
     unlock: !!el.querySelector('[data-action="enableSound"]'),
     clarifierHeading: text(el, ".sot-group-heading"),
-    inspect: el.querySelector(".sot-inspect") ? { name: text(el, ".sot-inspect .sot-name"), keywords: text(el, ".sot-inspect .sot-keywords"), significance: text(el, ".sot-inspect .sot-significance") } : null,
+    inspect: el.querySelector(".sot-inspect") ? { name: text(el, ".sot-inspect .sot-name"), label: text(el, ".sot-inspect .sot-position"), orientation: text(el, ".sot-inspect .sot-orientation"), keywords: text(el, ".sot-inspect .sot-keywords"), significance: text(el, ".sot-inspect .sot-significance") } : null,
     slots: [...el.querySelectorAll(".sot-slot")].map((li) => {
       const r = li.getBoundingClientRect();
       const cardEl = li.querySelector(".sot-card");
@@ -139,10 +139,13 @@ export const stage = (c) => ev(c, (sel) => {
         id: li.dataset.slotId,
         group: li.parentElement.classList.contains("sot-clarifiers") ? "clarifiers" : "spread",
         revealed: li.dataset.revealed === "true",
-        label: text(li, ".sot-position"),
+        // Since 0.1.1 only the name is printed under a card; the position is its label/tooltip.
+        label: li.dataset.label ?? null,
         name: text(li, ".sot-name"),
         orientation: text(li, ".sot-orientation"),
         keywords: text(li, ".sot-keywords"),
+        revealable: cardEl.classList.contains("sot-revealable"),
+        tooltip: cardEl.dataset.tooltip ?? null,
         img: img?.getAttribute("src")?.split("/").pop() ?? null,
         imgTransform: img ? getComputedStyle(img).transform : null,
         reversed: cardEl.classList.contains("sot-reversed"),
@@ -153,7 +156,8 @@ export const stage = (c) => ev(c, (sel) => {
         cardRect: (() => { const cr = cardEl.getBoundingClientRect(); return { w: Math.round(cr.width), h: Math.round(cr.height) }; })()
       };
     }),
-    content: (() => { const cr = el.querySelector(".window-content").getBoundingClientRect(); const sc = el.querySelector(".window-content"); return { x: Math.round(cr.x), y: Math.round(cr.y), w: Math.round(cr.width), h: Math.round(cr.height), scrollW: sc.scrollWidth, scrollH: sc.scrollHeight, clientW: sc.clientWidth, clientH: sc.clientHeight }; })()
+    // The scrolling area: the table under the toolbar since 0.1.1, the whole window before.
+    content: (() => { const sc = el.querySelector(".sot-table") ?? el.querySelector(".window-content"); const cr = sc.getBoundingClientRect(); return { x: Math.round(cr.x), y: Math.round(cr.y), w: Math.round(cr.width), h: Math.round(cr.height), scrollW: sc.scrollWidth, scrollH: sc.scrollHeight, clientW: sc.clientWidth, clientH: sc.clientHeight }; })()
   };
 }, STAGE);
 

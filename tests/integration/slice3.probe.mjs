@@ -65,7 +65,7 @@ try {
 
   const dealt = { a: await stage(a), b: await stage(b), gm: await stage(gm) };
   const snapBegin = await snapshot(a);
-  check("A10", "Four Cardinals: four labelled backs, nothing revealed", dealt.a.open && dealt.a.layout === "four-cardinals" && dealt.a.slots.map((s) => s.label).join("|") === "Preeminent Cardinal|Signifier|Opposition|Final Signifier" && dealt.a.slots.every((s) => !s.revealed && /^card-back\./.test(s.img) && !s.isButton && s.name === "Concealed"), dealt.a.slots);
+  check("A10", "Four Cardinals: four labelled backs, nothing revealed", dealt.a.open && dealt.a.layout === "four-cardinals" && dealt.a.slots.map((s) => s.label).join("|") === "Preeminent Cardinal|Signifier|Opposition|Final Signifier" && dealt.a.slots.every((s) => !s.revealed && /^card-back\./.test(s.img) && !s.isButton && !s.revealable && s.name === ""), dealt.a.slots);
   const [r1, r2, r3, r4] = dealt.a.slots.map((s) => s.rect);
   const noOverlap = (slots) => slots.every((s, i) => slots.every((o, j) => i >= j || !rectsOverlap(s.rect, o.rect)));
   const inside = (st) => st.slots.every((s) => s.rect.x >= st.content.x && s.rect.x + s.rect.w <= st.content.x + st.content.w + 1);
@@ -98,7 +98,7 @@ try {
   const rev = { a: await stage(a), b: await stage(b), callsA: await audioCalls(a), callsB: await audioCalls(b) };
   const daemon = card("the-daemon");
   const s2 = rev.a.slots[1];
-  check("A15", "reversed reveal: art rotated 180°, label says Reversed, reversed keywords shown, text upright", s2.revealed && s2.name === "The Daemon" && s2.reversed && s2.orientation === "Reversed" && s2.keywords === daemon.reversedKeywords.join(" · ") && /^matrix\(-1, 0, 0, -1/.test(s2.imgTransform) && rev.b.slots[1].name === "The Daemon" && rev.b.slots[1].reversed, { s2, b: rev.b.slots[1] });
+  check("A15", "reversed reveal: art rotated 180°, only the name under the card (owner decision 0.1.1), text upright", s2.revealed && s2.name === "The Daemon" && s2.reversed && s2.orientation === null && s2.keywords === null && /^matrix\(-1, 0, 0, -1/.test(s2.imgTransform) && rev.b.slots[1].name === "The Daemon" && rev.b.slots[1].reversed, { s2, b: rev.b.slots[1] });
   check("A13", "only the chosen slot turned; the other three stay concealed on both players", [rev.a, rev.b].every((st) => st.slots.map((s) => s.revealed).join() === "false,true,false,false"));
   check("A24b", "each player plays exactly one cue for the reveal: the card's family, not the neutral reveal too, never broadcast", rev.callsA.length === 1 && rev.callsA[0].file === "corruption.ogg" && !rev.callsA[0].broadcast && rev.callsB.length === 1 && rev.callsB[0].file === "corruption.ogg", { a: rev.callsA, b: rev.callsB });
   check("A24c", "reveal animation applied once to that slot only", mid.a.slots[1].anim.includes("sot-anim-reveal") && mid.a.slots.filter((s) => s.anim.length).length === 1, { anim: mid.a.slots.map((s) => s.anim) });
@@ -145,6 +145,12 @@ try {
   const closed = { inspect: (await stage(a)).inspect, stageOpen: (await stage(a)).open, focus: await ev(a, () => document.activeElement?.dataset?.slotId), bInspect: (await stage(b)).inspect };
   check("A31b", "Escape closes the enlarged view only, returns focus to the card, and never affected Player B", closed.inspect === null && closed.stageOpen && closed.focus === "s1" && closed.bInspect === null, closed);
   check("A31c", "a concealed card is not a button and cannot be inspected", (await stage(a)).slots[3].isButton === false);
+  await a.page.click(`${STAGE} button.sot-card[data-slot-id="s2"]`);
+  await settle(600);
+  const daemonView = (await stage(a)).inspect;
+  check("A15b", "the enlarged view of a reversed card gives its position, Reversed and the reversed keywords", daemonView?.name === "The Daemon" && daemonView.label === "Signifier" && daemonView.orientation === "Reversed" && daemonView.keywords === daemon.reversedKeywords.join(" · ") && !daemonView.significance, daemonView);
+  await a.page.click(`${STAGE} [data-action="closeInspect"]`);
+  await settle(500);
 
   // ---------------------------------------------------------------- clarifiers
   await ev(gm, (sel) => { document.querySelector(`${sel} [name="clarifierCard"]`).value = "the-warp"; }, CONSOLE);
@@ -173,9 +179,11 @@ try {
   await ev(a, () => foundry.applications.instances.get("sacred-obsidian-tarot-stage").setPosition({ width: 480, height: 600 }));
   await settle(700);
   const narrow = await stage(a);
-  const xs = new Set(narrow.slots.map((s) => s.rect.x));
-  const ordered = narrow.slots.every((s, i) => i === 0 || s.rect.y > narrow.slots[i - 1].rect.y);
-  check("A11b", "narrow window: one orderly column in spread order, labels kept, no overlap or horizontal overflow", xs.size === 1 && ordered && narrow.content.scrollW <= narrow.content.clientW + 1 && narrow.slots.every((s) => !!s.label), { xs: [...xs], ordered, content: narrow.content });
+  // Since 0.1.1 narrow windows wrap smaller cards in reading order (row by row) instead of one column.
+  const inGroup = (g) => narrow.slots.filter((s) => s.group === g);
+  const readingOrder = (list) => list.every((s, i) => i === 0 || s.rect.y > list[i - 1].rect.y || (s.rect.y === list[i - 1].rect.y && s.rect.x > list[i - 1].rect.x));
+  const ordered = readingOrder(inGroup("spread")) && readingOrder(inGroup("clarifiers"));
+  check("A11b", "narrow window: cards wrap in spread order, labels kept, no overlap or horizontal overflow", ordered && noOverlap(narrow.slots) && inside(narrow) && narrow.content.scrollW <= narrow.content.clientW + 1 && narrow.slots.every((s) => !!s.label), { ordered, rects: narrow.slots.map((s) => s.rect), content: narrow.content });
   await a.page.screenshot({ path: path.join(EVIDENCE, "s3-narrow.png") });
   await ev(a, () => foundry.applications.instances.get("sacred-obsidian-tarot-stage").setPosition({ width: 1040, height: 700 }));
 

@@ -25,11 +25,13 @@ export function definePlayerStage(runtime) {
         closeInspect: PlayerStage.#onCloseInspect,
         toggleMute: () => setPrefs({ muted: !getPrefs().muted }),
         toggleQuestion: PlayerStage.#onToggleQuestion,
-        enableSound: PlayerStage.#onEnableSound
+        enableSound: PlayerStage.#onEnableSound,
+        revealCard: PlayerStage.#onRevealCard
       }
     };
 
-    static PARTS = { main: { template: TEMPLATES.stage, scrollable: [""] } };
+    // Keeps the table's scroll position across the re-render that every reveal causes.
+    static PARTS = { main: { template: TEMPLATES.stage, scrollable: [".sot-table"] } };
 
     #inspecting = null; // slot id being inspected, local to this client
     #pendingEffect = null; // effect for the next render only; never replayed
@@ -53,6 +55,9 @@ export function definePlayerStage(runtime) {
       view.needsUnlock = view.active && snapshot.presentation.soundsEnabled && !prefs.muted && runtime.audio?.locked === true;
       view.questionLong = view.active && view.question.length > LONG_QUESTION;
       view.questionClamped = view.questionLong && this.#questionExpanded !== snapshot.sessionId;
+      // Only the GM conducting this reading can reveal by clicking a face-down card. The page
+      // still holds public data only: the click sends a position to this GM's own controller.
+      view.canReveal = view.active && runtime.controller?.controls(snapshot.sessionId) === true;
       const slots = view.groups.flatMap((g) => g.slots);
       const inspected = slots.find((s) => s.id === this.#inspecting && s.revealed);
       if (inspected) view.inspect = inspected;
@@ -109,6 +114,17 @@ export function definePlayerStage(runtime) {
     static #onInspect(event, target) {
       this.#inspecting = target.dataset.slotId;
       this.render();
+    }
+
+    static async #onRevealCard(event, target) {
+      const controller = runtime.controller;
+      if (!controller) return;
+      game.tooltip?.deactivate(); // the card under it is about to be replaced by its face
+      const result = await controller.reveal(target.dataset.slotId);
+      // BUSY is a second click while the first is still being confirmed: nothing to report.
+      if (!result.ok && result.code !== "BUSY") {
+        ui.notifications.warn(game.i18n.format("SOT.Error.Generic", { message: result.message }));
+      }
     }
 
     static #onCloseInspect() {

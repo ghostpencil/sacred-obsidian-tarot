@@ -210,6 +210,52 @@ try {
   check("E05", "a player joining after End receives no card from the ended reading", !deckIds().some((id) => fresh.includes(`"cardId":"${id}"`)), {});
   await ev(gm, async (id) => { for (const j of game.journal.filter((j) => j.getFlag(id, "sessionId"))) await j.delete(); }, ID);
 
+  // ================================================================ 0.1.1 fixes from the owner's first test
+  const keptKeys = (c) => ev(c, (id) => Object.keys(localStorage).filter((k) => k.startsWith(`${id}.private.`)), ID);
+  const headerButtons = (c) => ev(c, (sel) => [...document.querySelectorAll(`${sel} .window-header button`)].map((b) => `${b.dataset.action}${b.disabled ? ":disabled" : ""}`), CONSOLE);
+  await begin(gm, { layoutId: "five-card-cross", question: "Fixes", mode: "random", reversals: true });
+  await openConsole(gm);
+  const header = await headerButtons(gm);
+  await gm.page.click(`${CONSOLE} .window-header [data-action="close"]`);
+  await settle(900);
+  check("F01", "after Begin the console's close button still works (it was left disabled in 0.1.0)", header.length > 0 && header.every((x) => !x.endsWith(":disabled")) && !(await ev(gm, (sel) => !!document.querySelector(sel), CONSOLE)), { header });
+
+  const gmView = await stage(gm);
+  const playerView = await stage(a);
+  check("F02", "the conducting GM's face-down cards are clickable to reveal; a player's are not", gmView.slots.length === 5 && gmView.slots.every((s) => s.revealable) && playerView.slots.every((s) => !s.revealable && !s.isButton), { gm: gmView.slots.map((s) => s.revealable), player: playerView.slots.map((s) => s.isButton) });
+  await gm.page.click(`${STAGE} .sot-revealable[data-slot-id="s2"]`);
+  await settle(1500);
+  await openConsole(gm);
+  const privateAfterClick = (await gmConsole(gm)).privateNames;
+  const seen = await stage(a);
+  check("F03", "clicking a face-down card on the GM's stage reveals that card for everyone", seen.slots[1].revealed && `${seen.slots[1].name}${seen.slots[1].reversed ? " (Reversed)" : ""}` === privateAfterClick[1] && seen.slots.filter((s) => s.revealed).length === 1, { seen: seen.slots[1], gm: privateAfterClick[1] });
+  check("F07", "under each card only its name: no position, orientation or keyword text", await ev(a, (sel) => document.querySelectorAll(`${sel} .sot-slot :is(.sot-position, .sot-orientation, .sot-keywords)`).length === 0 && [...document.querySelectorAll(`${sel} .sot-slot`)].every((li) => li.querySelectorAll("p").length === 1), STAGE));
+
+  // Reload in the same browser: the reading resumes with the same hidden cards.
+  const keysBefore = await keptKeys(gm);
+  await gm.page.reload();
+  await gm.page.waitForFunction((id) => game.ready === true && !!game.modules.get(id)?.api, ID, { timeout: 90000 });
+  await settle(1500);
+  await openConsole(gm);
+  const resumed = await gmConsole(gm);
+  check("F04", "a reload in the same browser resumes the reading with the same hidden cards", keysBefore.length === 1 && resumed.status === "controlling" && JSON.stringify(resumed.privateNames) === JSON.stringify(privateAfterClick), { keysBefore, status: resumed.status, names: resumed.privateNames });
+  await clickConsole(gm, "revealNext");
+  await settle(1500);
+  check("F04b", "after resuming, Reveal Next works and face-down cards are still clickable", (await stage(a)).slots.filter((s) => s.revealed).length === 2 && (await stage(gm)).slots.filter((s) => s.revealable).length === 3);
+
+  // A different browser (GM2 here) has no copy and cannot take over the hidden cards.
+  gm2 = await login("GM2");
+  await openConsole(gm2);
+  const other = { console: await gmConsole(gm2), keys: await keptKeys(gm2), revealable: (await stage(gm2)).slots.filter((s) => s.revealable).length };
+  const hiddenNow = resumed.privateNames.filter((_, i) => i !== 0 && i !== 1);
+  const playerPage = await ev(a, () => document.body.innerHTML);
+  check("F05", "another browser cannot resume: it sees the detached view, no hidden card reaches it or the player", other.console.status === "detached" && other.console.privateNames.length === 0 && other.keys.length === 0 && other.revealable === 0 && hiddenNow.every((n) => !playerPage.includes(n.replace(/ \(Reversed\)$/, ""))), other);
+  await logout("GM2");
+  await clickConsole(gm, "end");
+  await dialogClick(gm, "end");
+  await settle(1800);
+  check("F06", "End forgets the kept copy in the GM's browser", (await keptKeys(gm)).length === 0 && (await snapshot(gm)).phase === "ended");
+
   // ================================================================ A42: disable and re-enable mid-reading
   await begin(gm, { layoutId: "threefold", question: "Left running before disable", mode: "random" });
   await clickConsole(gm, "revealNext");

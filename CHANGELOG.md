@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.1
+
+Fixes from the first table test.
+
+- **The GM console's close button works again.** After Begin (or any console action) the window's close and menu buttons were left disabled.
+- **Click a face-down card to reveal it.** On the conducting GM's stage, face-down cards can be clicked (or activated with Enter) to reveal them. Players' face-down cards stay inert.
+- **More compact stage.** Only the card's name appears under each card. Position, orientation, keywords and significance are in the card's tooltip and its enlarged view. Spreads are narrower, and the table scrolls when a reading (with clarifiers, say) is larger than the window. The toolbar stays in place.
+- **Readings survive a reload.** Every change to a reading in progress is kept in the conducting GM's own browser, so a refresh, a crash or a new game session in the same browser resumes it, hidden cards included. Nothing private is stored in the world: Foundry sends every client all world data, including GM-only journals and per-user settings, so those cannot hold hidden cards. From another computer or browser, the reading can still be saved and abandoned as before.
+- When two GMs act at the same instant and the Reveal reaches the server after the Abandon, the stage now reopens on every client instead of staying closed.
+
+## 0.1.0
 
 First implementation release.
 

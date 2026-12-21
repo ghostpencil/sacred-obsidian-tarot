@@ -19,6 +19,7 @@
   </header>
 
   {{#if active}}
+   <div class="sot-table">
     {{#if question}}
       <div class="sot-question-wrap">
         <h2 class="sot-question{{#if questionClamped}} sot-clamped{{/if}}" id="sot-question-text">{{question}}</h2>
@@ -33,29 +34,32 @@
       {{#if (eq kind "clarifiers")}}<h3 class="sot-group-heading">{{localize "SOT.Stage.Clarifiers"}}</h3>{{/if}}
       <ol class="sot-slots sot-{{kind}}">
         {{#each slots}}
-          <li class="sot-slot" data-slot-id="{{id}}" data-revealed="{{revealed}}"{{#if family}} data-family="{{family}}"{{/if}}>
+          {{!-- Owner decision 2026-12-21: only the card's name under each card. Position, orientation
+                and meaning are in the tooltip and the enlarged view. --}}
+          <li class="sot-slot" data-slot-id="{{id}}" data-label="{{label}}" data-revealed="{{revealed}}"{{#if family}} data-family="{{family}}"{{/if}}>
             {{#if revealed}}
               <button type="button" class="sot-card{{#if reversed}} sot-reversed{{/if}}" data-action="inspect" data-slot-id="{{id}}"
-                      aria-label="{{localize "SOT.Stage.Inspect" name=name}}">
+                      aria-label="{{label}}: {{localize "SOT.Stage.Inspect" name=name}}" data-tooltip="{{label}}">
                 <img src="{{image}}" data-fallback="{{fallbackImage}}" alt="" loading="lazy" width="1024" height="1536">
               </button>
-            {{else}}
-              <div class="sot-card">
-                <img src="{{@root.back}}" data-fallback="{{@root.fallbackBack}}" alt="{{localize "SOT.Stage.CardBackAlt"}}" width="1024" height="1536">
-              </div>
-            {{/if}}
-            <p class="sot-position">{{label}}</p>
-            {{#if revealed}}
               <p class="sot-name">{{name}}</p>
-              {{#if reversed}}<p class="sot-orientation">{{localize "SOT.Stage.Reversed"}}</p>{{/if}}
-              {{#if keywords}}<p class="sot-keywords">{{keywords}}</p>{{/if}}
+            {{else if @root.canReveal}}
+              <button type="button" class="sot-card sot-revealable" data-action="revealCard" data-slot-id="{{id}}"
+                      aria-label="{{label}}: {{localize "SOT.Console.RevealCard"}}" data-tooltip="{{label}} — {{localize "SOT.Console.RevealCard"}}">
+                <img src="{{@root.back}}" data-fallback="{{@root.fallbackBack}}" alt="" width="1024" height="1536">
+              </button>
+              <p class="sot-name" aria-hidden="true"></p>
             {{else}}
-              <p class="sot-name sot-concealed">{{localize "SOT.Stage.Concealed"}}</p>
+              <div class="sot-card" role="img" aria-label="{{label}}: {{localize "SOT.Stage.CardBackAlt"}}" data-tooltip="{{label}}">
+                <img src="{{@root.back}}" data-fallback="{{@root.fallbackBack}}" alt="" width="1024" height="1536">
+              </div>
+              <p class="sot-name" aria-hidden="true"></p>
             {{/if}}
           </li>
         {{/each}}
       </ol>
     {{/each}}
+   </div>
 
     {{#if inspect}}
       <div class="sot-inspect" role="dialog" aria-modal="false" aria-labelledby="sot-inspect-name">
