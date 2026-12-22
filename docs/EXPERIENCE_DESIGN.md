@@ -27,11 +27,11 @@ Positions suggest connections, not fixed gameplay effects. No automated interpre
 5. Hydrate/rejoin quietly; only live new revision triggers animation/cue once. Do not replay on rerender.
 
 ## Original audio palette
-Draft procedural assets included for use; not final mastered sounds. Local playback triggered once by live public revision, not by both Foundry broadcast and local replay. GM sounds/effects toggles; every player's local volume/mute independent.
+Effect cues are draft procedural assets included for use; not final mastered sounds. The ambience is the owner's own track "Vibrating Crystals" (made with Suno on a Pro plan, owner holds the rights; approved 2026-12-21), looped and level-matched by `tools/build-ambient.py` from the untouched original, which the owner keeps locally in `source-audio/` (not in the repository or the package). Local playback triggered once by live public revision, not by both Foundry broadcast and local replay. GM sounds/effects toggles; every player's local volume/mute independent.
 
 | Cue | File | Visual | Sound |
 |---|---|---|---|
-| Begin ambience | ambient-crystal.ogg | Faint table glow | Low machine-chapel drone, breathing resonances, no words or borrowed music |
+| Begin ambience | ambient-crystal.ogg | Faint table glow | Crystal-resonance loop with slow swells, instrumental (owner's Suno track) |
 | Deal | deal.ogg | Slide | Crystal tick/shimmer |
 | Neutral reveal | reveal.ogg | Wafer flip | Glass resonance |
 | Divine | divine.ogg | Antique gold | Bell-like bloom |

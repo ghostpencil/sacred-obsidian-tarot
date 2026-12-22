@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- **New ceremony ambience.** The procedural drone is replaced by "Vibrating Crystals", an instrumental crystal-resonance loop supplied by the module's owner, at the same quiet level under the reveal cues.
+
 ## 0.1.1
 
 Fixes from the first table test.

@@ -1,6 +1,6 @@
 # Project status — resume here
 
-Last updated: 2026-12-21. v0.1.0 published on GitHub; **v0.1.1 built locally and not yet published** (awaiting owner approval). Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
+Last updated: 2026-12-21. **v0.1.2 published on GitHub** (owner approved; new ambient loop; package sha256 2152b6a1…43a0). v0.1.1 and v0.1.0 remain available for rollback. Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
 
 ## Where things stand
 
@@ -10,11 +10,15 @@ Last updated: 2026-12-21. v0.1.0 published on GitHub; **v0.1.1 built locally and
 | 1 Core and unit tests | Done |
 | 2 Multiplayer vertical slice | Built and passing locally. Owner deferred the Forge check to the end, so gate B is not formally closed |
 | 3 Full ceremony | Done, passing locally |
-| 4 Release | **v0.1.0 published** (owner approved): public repo https://github.com/ghostpencil/sacred-obsidian-tarot and release v0.1.0. **Gate C still open**: Forge, Safari, listening and visual sign-off remain |
+| 4 Release | **v0.1.2 published** (v0.1.0 first) (owner approved): public repo https://github.com/ghostpencil/sacred-obsidian-tarot and release v0.1.0. **Gate C still open**: Forge, Safari, listening and visual sign-off remain |
 
 Verified on Foundry **14.371** self-hosted, in headless Chromium 156, Firefox 150 and WebKit 26.4 (non-audio only), plus one earlier manual pass in real Chrome 159. Foundry installed the module from the public GitHub manifest URL and the probes pass on that copy. **Nothing has been run on The Forge**, which is the real target.
 
 Last results (0.1.1, 2026-12-21): 150 unit tests; slice2 29/29, slice3 50/50, long-question 8/8 and slice4 33/33 (12 races) in Chromium; the same in Firefox (slice4 32/32); a manual pass in real Chrome. 0.1.0 results are in `docs/RELEASE_VERIFICATION.md`.
+
+## 0.1.2 changes
+
+- **New ambience** (owner decision and audition, 2026-12-21): `assets/audio/ambient-crystal.ogg` is now the owner's Suno track "Vibrating Crystals" (Pro plan, owner holds rights). The untouched MP3 is kept locally in `source-audio/`, git-ignored because it embeds the owner's Suno account name (checksum pinned in the script; the shipped Ogg carries no tags). `python tools/build-ambient.py` rebuilds the loop: cut at 27 s, last 3 s equal-power crossfaded onto the start, -3.8 dB to about -20 LUFS like the old drone, Ogg Vorbis q5, 48 kHz. The seam has a ~9 dB "breath" the owner accepted. `tools/generate-audio.py` no longer writes the ambient and keeps its catalog entry. Same file name, so no code changed. Checked: 150 unit tests, release build/verify (MP3 not in the ZIP), slice3 50/50 in Chromium.
 
 ## 0.1.1 changes (owner's first table test, 2026-12-21)
 
@@ -59,7 +63,7 @@ Git identity for this repo is set locally to the GitHub no-reply address. Keep i
 ## Open questions for the owner
 
 1. Visual sign-off on the WebP runtime copies. Deleting `assets/decks/sacred-obsidian/runtime.json` reverts to the PNGs.
-2. Nobody has listened to the audio mix.
+2. Nobody has listened to the audio mix in play. The owner auditioned the new ambient loop on its own (2026-12-21); the effect cues are still unheard drafts.
 3. The stage shows keywords only; significance text is in the enlarged view. Acceptable?
 
 ## Not yet tested

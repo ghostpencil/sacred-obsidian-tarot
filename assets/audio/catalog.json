@@ -1,14 +1,15 @@
 {
   "version": 1,
-  "provenance": "Original deterministic procedural synthesis; no third-party samples. Draft effects not auditioned/mastered by a human.",
+  "provenance": "Effect cues: original deterministic procedural synthesis (tools/generate-audio.py), no third-party samples; drafts not mastered. Ambient: owner-supplied Suno track (Pro plan, owner holds rights), looped by tools/build-ambient.py; see its entry.",
   "cues": [
     {
       "id": "ambient-crystal",
       "file": "ambient-crystal.ogg",
-      "durationSeconds": 24.0,
-      "description": "Seamless soft machine-chapel drone, slow spectral breathing; instrumental texture, no vocals.",
-      "peakDbFSBeforeEncoding": -10.8,
-      "rmsDbFSBeforeEncoding": -19.5
+      "durationSeconds": 27.0,
+      "description": "Seamless crystal-resonance ambient loop with slow swells; instrumental, no vocals.",
+      "source": "Owner-supplied \"Vibrating Crystals\" (Suno, Pro plan, owner holds rights; approved 2026-12-21); looped and level-matched by tools/build-ambient.py from source-audio/.",
+      "peakDbFS": -8.2,
+      "rmsDbFS": -21.1
     },
     {
       "id": "deal",

@@ -4,6 +4,9 @@ import json, math, subprocess, tempfile, wave
 from pathlib import Path
 import numpy as np
 R=44100
+PROVENANCE=('Effect cues: original deterministic procedural synthesis (tools/generate-audio.py), no third-party samples; '
+            'drafts not mastered. Ambient: owner-supplied Suno track (Pro plan, owner holds rights), looped by '
+            'tools/build-ambient.py; see its entry.')
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'assets/audio'
 OUT.mkdir(parents=True,exist_ok=True)
 rng=np.random.default_rng(837291)
@@ -45,6 +48,9 @@ def write(name,data,desc):
 catalog=[]
 # Smooth periodic drone with harmonic and inharmonic resonances. Each frequency
 # is quantized to an integer number of cycles for a seamless raw 24-second loop.
+# Replaced in the module on 2026-12-21 by the owner's track (tools/build-ambient.py), so this
+# draft is no longer written; the code is kept only as the record of the original drone. The rng
+# draws stay so the other cues come out byte-identical to before.
 T=24; t=tvec(T)
 def q(f):return round(f*T)/T
 def ambient(ch):
@@ -54,7 +60,7 @@ def ambient(ch):
     for f,g in [(115.2,.06),(302.32,.028),(483.8,.018),(613.4,.011)]:
         a+=g*sine(t,q(f),ch*.4)*(.6+.4*sine(t,2/T,f))
     return a
-catalog.append(write('ambient-crystal',np.column_stack([ambient(0),ambient(1)]),'Seamless soft machine-chapel drone, slow spectral breathing; instrumental texture, no vocals.'))
+ambient(0); ambient(1)
 t=tvec(1.1); x=(.60*bell(t,460,.17)+.10*noise(t,750,3000)*np.exp(-t*11))*fade(t,.01,.3)
 catalog.append(write('deal',x,'Brief crystal wafer contact and delicate tail.'))
 t=tvec(2.2); x=(bell(t,300,1.0)+.12*sine(t,508)*np.exp(-t*2)+.15*noise(t,500,2100)*np.exp(-((t-.24)/.19)**2))*fade(t,.03,.65)
@@ -73,5 +79,9 @@ t=tvec(3.4); x=(bell(t,98,1.75)+.25*bell(t,146.6,1.1)+.10*noise(t,120,530)*np.ex
 catalog.append(write('death',x,'Hollow low bell and distant fading resonance.'))
 t=tvec(1.8); x=(.42*sine(t,165)*np.exp(-t*2)+.22*sine(t,222.2)*np.exp(-t*3)+.10*noise(t,300,1000)*np.exp(-t*3))*fade(t,.07,.7)
 catalog.append(write('close',x,'A quiet extinguishing resonance.'))
-(OUT/'catalog.json').write_text(json.dumps({'version':1,'provenance':'Original deterministic procedural synthesis; no third-party samples. Draft effects not auditioned/mastered by a human.','cues':catalog},indent=2)+'\n')
+# Keep cues this script does not make (the owner-supplied ambient) in their catalog entries.
+old=json.loads((OUT/'catalog.json').read_text()) if (OUT/'catalog.json').exists() else {'cues':[]}
+made={c['id'] for c in catalog}
+catalog=[c for c in old['cues'] if c['id'] not in made]+catalog
+(OUT/'catalog.json').write_text(json.dumps({'version':1,'provenance':PROVENANCE,'cues':catalog},indent=2)+'\n')
 for v in catalog: print(v['file'],v['durationSeconds'],v['peakDbFSBeforeEncoding'],v['rmsDbFSBeforeEncoding'])

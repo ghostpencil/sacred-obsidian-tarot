@@ -11,3 +11,6 @@ prototype/
 node_modules/
 __pycache__/
 *.pyc
+
+# Owner-supplied original audio (embeds the owner's Suno account name): kept locally, not published.
+source-audio/
