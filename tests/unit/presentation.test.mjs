@@ -11,7 +11,7 @@ import { LATER, NOW, loadManifest, readJson, seeded } from "./helpers.mjs";
 
 const deck = validateDeck(loadManifest());
 const draft = (over = {}) => ({
-  deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "Whither?", mode: "prepared", reversalsEnabled: true,
+  deckId: "sacred-obsidian", pool: "full", reversalChance: "33", layoutId: "threefold", publicQuestion: "Whither?", mode: "prepared", reversalsEnabled: true,
   showSignificance: true, effectsEnabled: true, soundsEnabled: true,
   selections: [
     { slotId: "s1", cardId: "the-inquisitor", orientation: "upright" }, // fate

@@ -113,6 +113,35 @@ try {
   }
   check("P11", "full deck random draws include Minor Arcana (none in five cards happens about once in 800 readings; the probe tries up to four)", minorSeen > 0, { minorSeen });
 
+  // ================================================================ reversal chance setting (0.2.1)
+  const chanceSetting = () => ev(gm, (id) => game.settings.get(id, "reversalChance"), ID);
+  const reversalsLabel = () => ev(gm, (sel) => document.querySelector(`${sel} [name="reversalsEnabled"]`)?.parentElement.textContent.trim(), CONSOLE);
+  await ev(gm, (id) => game.settings.set(id, "reversalChance", "33"), ID); // a failed run may have left another value
+  await openConsole(gm);
+  await settle(500);
+  const registered = await ev(gm, (id) => { const s = game.settings.settings.get(`${id}.reversalChance`); return { default: s.default, scope: s.scope, config: s.config, choices: Object.keys(s.choices) }; }, ID);
+  check("R01", "the reversal chance is a world setting offering 25/33/50%, default 33%, shown beside the console's reversal box", registered.default === "33" && registered.scope === "world" && registered.config && registered.choices.join() === "25,33,50" && (await reversalsLabel()) === "Allow reversed cards (33%)", { registered, label: await reversalsLabel() });
+  await ev(gm, (id) => game.settings.set(id, "reversalChance", "25"), ID);
+  await settle(800);
+  check("R02", "changing the setting updates the open console", (await reversalsLabel()) === "Allow reversed cards (25%)", { label: await reversalsLabel() });
+  const errorsBefore = a.errors.length;
+  const playerTry = await ev(a, async (id) => { try { await game.settings.set(id, "reversalChance", "50"); return "accepted"; } catch (e) { return `refused: ${e.message}`; } }, ID);
+  await settle(800);
+  // Foundry may log the server's refusal on the player's console; set those aside so ERR only
+  // counts errors from elsewhere, and keep them in this check's detail.
+  const refusalLog = a.errors.splice(errorsBefore);
+  check("R03", "an ordinary player cannot change the reversal chance (the server keeps the GM's value)", (await chanceSetting()) === "25" && (await ev(a, (id) => game.settings.get(id, "reversalChance"), ID)) === "25", { playerTry, refusalLog, gm: await chanceSetting() });
+  await fillDraft(gm, { layoutId: "five-card-cross", pool: "full", mode: "random", reversals: true });
+  await clickConsole(gm, "begin");
+  await dialogClick(gm, "yes");
+  await settle(1800);
+  const live = await ev(a, (id) => game.settings.get(id, "activeReading"), ID);
+  check("R04", "a reading with reversals begins at the chosen chance, and the chance is not in the public snapshot", live?.phase === "active" && !JSON.stringify(live).includes("reversalChance") && !JSON.stringify(live).includes('"25"'), { keys: Object.keys(live ?? {}) });
+  await clickConsole(gm, "end");
+  await dialogClick(gm, "end");
+  await settle(1200);
+  await ev(gm, (id) => game.settings.set(id, "reversalChance", "33"), ID);
+
   const noise = /screen resolution|lacks permission|Failed to load resource|ERR_FAILED/;
   const errors = Object.fromEntries(Object.values(clients).map((c) => [c.name, c.errors.filter((e) => !noise.test(e)).slice(0, 6)]));
   check("ERR", "no unexpected console errors on any client", Object.values(errors).every((list) => list.length === 0), errors);

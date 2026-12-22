@@ -49,9 +49,33 @@ test("shuffle is unbiased: every permutation of 3 items appears about equally", 
   }
 });
 
-test("randomOrientation is an independent 50% draw", () => {
-  assert.equal(randomOrientation(() => 0), "upright");
-  assert.equal(randomOrientation(() => 0.4999), "upright");
-  assert.equal(randomOrientation(() => 0.5), "reversed");
-  assert.equal(randomOrientation(() => 0.99), "reversed");
+test("randomOrientation at 50%: the upper half of [0,1) is reversed", () => {
+  assert.equal(randomOrientation(() => 0, 0.5), "upright");
+  assert.equal(randomOrientation(() => 0.4999, 0.5), "upright");
+  assert.equal(randomOrientation(() => 0.5, 0.5), "reversed");
+  assert.equal(randomOrientation(() => 0.99, 0.5), "reversed");
+});
+
+test("randomOrientation reverses the top `chance` of [0,1), using one RNG value", () => {
+  assert.equal(randomOrientation(() => 0.74, 0.25), "upright");
+  assert.equal(randomOrientation(() => 0.75, 0.25), "reversed");
+  assert.equal(randomOrientation(() => 0.66, 1 / 3), "upright");
+  assert.equal(randomOrientation(() => 0.67, 1 / 3), "reversed");
+  const rng = scripted([0.9]);
+  randomOrientation(rng, 1 / 3);
+  assert.equal(rng.used(), 1);
+});
+
+test("randomOrientation hits its chance over many draws", () => {
+  for (const chance of [0.25, 1 / 3, 0.5]) {
+    const rng = seeded(424242);
+    const N = 60000;
+    let reversed = 0;
+    for (let i = 0; i < N; i++) if (randomOrientation(rng, chance) === "reversed") reversed++;
+    assert.ok(Math.abs(reversed / N - chance) < 0.01, `${chance}: ${reversed / N}`);
+  }
+});
+
+test("randomOrientation refuses a chance outside (0, 1)", () => {
+  for (const bad of [undefined, 0, 1, -0.2, 1.5, NaN, "0.5"]) assert.throws(() => randomOrientation(() => 0.5, bad), RangeError, String(bad));
 });

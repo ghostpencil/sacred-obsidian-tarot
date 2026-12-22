@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateDeck } from "../../scripts/core/deck.mjs";
 import {
-  validateDraft, begin, reveal, revealNext, addClarifier, end, remainingCardIds
+  validateDraft, begin, reveal, revealNext, addClarifier, end, remainingCardIds,
+  REVERSAL_CHANCES, DEFAULT_REVERSAL_CHANCE
 } from "../../scripts/core/ceremony-machine.mjs";
 import { APPROVED_IDS, LATER, MINOR_IDS, NOW, loadManifest, scripted, seeded } from "./helpers.mjs";
 
@@ -17,6 +18,7 @@ const draft = (over = {}) => ({
   publicQuestion: "What shadows lie along our path?",
   mode: "random",
   reversalsEnabled: false,
+  reversalChance: "50", // the 0.1.x/0.2.0 behaviour; the chance setting has its own section
   showSignificance: true,
   effectsEnabled: true,
   soundsEnabled: true,
@@ -426,4 +428,55 @@ test("a spread larger than the chosen pool is refused", () => {
   const small = validateDeck({ ...loadManifest(), cards: [...cards.slice(0, 3), ...cards.slice(22, 30)] });
   assert.deepEqual(validateDraft(draft({ deckId: small.id, layoutId: "five-card-cross" }), small).errors.map((e) => e.code), ["DECK_TOO_SMALL"]);
   assert.equal(validateDraft(full({ layoutId: "five-card-cross" }), small).ok, true);
+});
+
+// ------------------------------------------------------------------ reversal chance (owner decision 2026-12-22)
+
+test("reversal chances on offer are 25%, 33% (one in three) and 50%; 33% is the default", () => {
+  assert.deepEqual(Object.keys(REVERSAL_CHANCES), ["25", "33", "50"]);
+  assert.deepEqual(Object.values(REVERSAL_CHANCES), [0.25, 1 / 3, 0.5]);
+  assert.equal(DEFAULT_REVERSAL_CHANCE, "33");
+});
+
+test("a draft must name a known reversal chance", () => {
+  const codes = (d) => validateDraft(d, deck).errors.map((e) => e.code);
+  for (const ok of ["25", "33", "50"]) assert.deepEqual(codes(draft({ reversalChance: ok })), []);
+  for (const bad of [undefined, "40", 0.33, "toString"]) assert.deepEqual(codes(draft({ reversalChance: bad })), ["INVALID_REVERSAL_CHANCE"], String(bad));
+});
+
+test("random reading: each card is reversed when its draw falls in the top `chance` of [0,1)", () => {
+  const rng = scripted([...new Array(21).fill(0), 0.74, 0.75, 0.9, 0.2]);
+  const s = started(draft({ reversalsEnabled: true, reversalChance: "25" }), ctx({ rng }));
+  assert.deepEqual(s.slots.map((x) => x.orientation), ["upright", "reversed", "reversed", "upright"]);
+  assert.equal(s.reversalChance, "25");
+});
+
+test("reversals off: the chance is ignored and every card is upright", () => {
+  const s = started(draft({ reversalChance: "50" }), ctx({ rng: seeded(4) }));
+  assert.ok(s.slots.every((x) => x.orientation === "upright"));
+});
+
+test("at 33%, about a third of randomly drawn cards come up reversed", () => {
+  const rng = seeded(1234);
+  let cards = 0;
+  let reversed = 0;
+  for (let i = 0; i < 3000; i++) {
+    const s = started(draft({ pool: "full", layoutId: "five-card-cross", reversalsEnabled: true, reversalChance: "33" }), ctx({ rng, sessionId: `r-${i}` }));
+    cards += s.slots.length;
+    reversed += s.slots.filter((x) => x.orientation === "reversed").length;
+  }
+  assert.ok(Math.abs(reversed / cards - 1 / 3) < 0.015, `${reversed / cards}`);
+});
+
+test("a random clarifier uses the chance the reading began with", () => {
+  const quarter = started(draft({ reversalsEnabled: true, reversalChance: "25" }), ctx({ rng: seeded(3) }));
+  assert.equal(addClarifier(quarter, cmd(quarter), deck, { now: LATER, rng: scripted([0, 0.7]) }).state.slots.at(-1).orientation, "upright");
+  const half = started(draft({ reversalsEnabled: true, reversalChance: "50" }), ctx({ rng: seeded(3) }));
+  assert.equal(addClarifier(half, cmd(half), deck, { now: LATER, rng: scripted([0, 0.7]) }).state.slots.at(-1).orientation, "reversed");
+});
+
+test("a reading kept by 0.2.0 or earlier (no chance) keeps drawing at 50%", () => {
+  const { reversalChance, ...old } = started(draft({ reversalsEnabled: true, reversalChance: "25" }), ctx({ rng: seeded(3) }));
+  assert.equal(reversalChance, "25");
+  assert.equal(addClarifier(old, cmd(old), deck, { now: LATER, rng: scripted([0, 0.6]) }).state.slots.at(-1).orientation, "reversed");
 });

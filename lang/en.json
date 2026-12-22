@@ -40,7 +40,7 @@
       "Mode": "Draw",
       "ModeRandom": "Random",
       "ModePrepared": "Prepared",
-      "Reversals": "Allow reversed cards",
+      "ReversalsWithChance": "Allow reversed cards ({chance}%)",
       "ShowSignificance": "Show keywords and significance",
       "Effects": "Visual effects",
       "Sounds": "Sounds",
@@ -93,6 +93,13 @@
         "ask": "Ask each time",
         "always": "Always save to the journal",
         "never": "Never save"
+      },
+      "ReversalChance": {
+        "Name": "Chance of a reversed card",
+        "Hint": "When a reading allows reversed cards, how often a randomly drawn card or random clarifier comes up reversed. Prepared and chosen cards use their Reversed box instead. A reading keeps the chance it began with.",
+        "25": "25% (about one card in four)",
+        "33": "33% (about one card in three)",
+        "50": "50% (one card in two)"
       }
     },
     "Keys": {

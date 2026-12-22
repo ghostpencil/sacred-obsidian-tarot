@@ -8,7 +8,7 @@ only: it changes no scenes, tokens, actors, rules or Foundry's own sound setting
 1. Install the module (from its manifest URL, or by unpacking the ZIP into `Data/modules/`).
 2. In the world: **Game Settings → Manage Modules**, tick **Sacred Obsidian — The Emperor's Tarot**, save. Foundry reloads.
 3. Leave **Configure Permissions → Modify Configuration Settings** limited to Assistant GM and above (Foundry's default). If players are allowed to change world settings, the console refuses to start readings and says why.
-4. Optional: in **Configure Settings → Sacred Obsidian**, set **When a reading ends** to *Ask each time* (default), *Always save to the journal* or *Never save*.
+4. Optional: in **Configure Settings → Sacred Obsidian**, set **When a reading ends** to *Ask each time* (default), *Always save to the journal* or *Never save*, and **Chance of a reversed card** to 25%, 33% (default) or 50%.
 
 ## Run a reading (GM or Assistant GM)
 
@@ -20,7 +20,7 @@ only: it changes no scenes, tokens, actors, rules or Foundry's own sound setting
    - **Random** shuffles a fresh deck.
    - **Prepared** lets you choose a card for each position, and optionally mark it reversed. The lists are grouped: Major Arcana, then each suit from Ace to King. A card chosen for one position is greyed out in the others.
    Players never see which you chose, or that you prepared anything.
-6. Optional: **Allow reversed cards**; turn off **Show keywords and significance**, **Visual effects** or **Sounds**.
+6. Optional: **Allow reversed cards** (the box shows the chance set in Configure Settings; each randomly drawn card is reversed independently at that chance); turn off **Show keywords and significance**, **Visual effects** or **Sounds**.
 7. Click **Begin Reading** and confirm. Every player's stage opens with the cards face down.
 8. Turn cards over by clicking a face-down card on your stage, with **Reveal** on a position in the console, or with **Reveal Next** to go in spread order. Only you can see the private order in the console.
 9. **Add Clarifier** deals up to three extra face-down cards from the unused cards of the reading's deck. Choose a specific card or leave it random.

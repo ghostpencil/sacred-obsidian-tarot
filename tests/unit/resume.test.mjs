@@ -11,7 +11,7 @@ import { NOW, loadManifest, seeded } from "./helpers.mjs";
 // private is ever written to shared storage.
 
 const deck = validateDeck(loadManifest());
-const draft = (over = {}) => ({ deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "Whither?", mode: "random", reversalsEnabled: true, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [], ...over });
+const draft = (over = {}) => ({ deckId: "sacred-obsidian", pool: "full", reversalChance: "33", layoutId: "threefold", publicQuestion: "Whither?", mode: "random", reversalsEnabled: true, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [], ...over });
 
 /** A browser-local keep that round-trips through JSON, like localStorage. */
 function browserKeep() {
@@ -246,4 +246,13 @@ test("a kept reading naming an unknown pool is not resumed", async () => {
   first.keep.box.text = JSON.stringify(kept.map((s) => ({ ...s, pool: "minor" })));
   const reloaded = client("gm-1", first.keep);
   assert.equal(reloaded.controller.canResume(), false);
+});
+
+test("a kept reading naming an unknown reversal chance is not resumed", async () => {
+  const { client } = world();
+  const first = client("gm-1");
+  okay(await first.controller.begin(draft()));
+  const kept = JSON.parse(first.keep.box.text);
+  first.keep.box.text = JSON.stringify(kept.map((s) => ({ ...s, reversalChance: "90" })));
+  assert.equal(client("gm-1", first.keep).controller.canResume(), false);
 });

@@ -7,7 +7,7 @@ import { createSnapshotStore } from "../../scripts/core/snapshot-store.mjs";
 import { LATER, NOW, loadManifest, seeded } from "./helpers.mjs";
 
 const deck = validateDeck(loadManifest());
-const draft = { deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "", mode: "random", reversalsEnabled: false, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [] };
+const draft = { deckId: "sacred-obsidian", pool: "full", reversalChance: "33", layoutId: "threefold", publicQuestion: "", mode: "random", reversalsEnabled: false, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [] };
 const s1 = begin(draft, deck, { sessionId: "sess-1", controllerId: "gm-1", baseRevision: 0, now: NOW, rng: seeded(1) }).state;
 const s2 = reveal(s1, { sessionId: "sess-1", revision: 1, slotId: "s1" }, { now: LATER }).state;
 const s3 = end(s2, { sessionId: "sess-1", revision: 2 }, { now: LATER }).state;

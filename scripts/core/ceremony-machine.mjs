@@ -1,7 +1,7 @@
 // The ceremony as a pure state machine.
 //
 // The state returned here is the GM controller's PRIVATE state: it holds every slot's card and
-// orientation, revealed or not, plus the draw mode and the deck pool. It must only ever live in the controlling
+// orientation, revealed or not, plus the draw mode, the deck pool and the reversal chance. It must only ever live in the controlling
 // GM's browser memory. Anything shared with other clients goes through public-projection.mjs.
 //
 // Every transition takes the current state plus an explicit command and context, and returns
@@ -14,6 +14,13 @@ import { POOLS, poolCardIds } from "./deck.mjs";
 import { ORIENTATIONS, deepFreeze, isIsoInstant, isNonEmptyString, isPlainObject, isRevision } from "./util.mjs";
 
 export const MODES = Object.freeze(["random", "prepared"]);
+// How often a randomly drawn card comes up reversed, when reversals are on (owner decision
+// 2026-12-22). The GM picks one in Configure Settings; a reading keeps the one it began with.
+export const REVERSAL_CHANCES = Object.freeze({ 25: 0.25, 33: 1 / 3, 50: 0.5 });
+export const DEFAULT_REVERSAL_CHANCE = "33";
+/** The chance a reading draws with. A reading kept by 0.2.0 or earlier has none: it used 50%. */
+const chanceOf = (state) => REVERSAL_CHANCES[state.reversalChance ?? "50"];
+export const isReversalChance = (key) => typeof key === "string" && Object.hasOwn(REVERSAL_CHANCES, key);
 export const MAX_QUESTION_LENGTH = 500; // owner decision 2026-12-20 (the prototype used 160)
 const OPTION_KEYS = ["reversalsEnabled", "showSignificance", "effectsEnabled", "soundsEnabled"];
 
@@ -38,6 +45,7 @@ export function validateDraft(draft, deck) {
   if (!layout) err("UNKNOWN_LAYOUT", `Spread "${draft.layoutId}" is not available.`);
   if (!MODES.includes(draft.mode)) err("INVALID_MODE", "Mode must be random or prepared.");
   if (OPTION_KEYS.some((k) => typeof draft[k] !== "boolean")) err("INVALID_OPTION", "Reading options must be on or off.");
+  if (!isReversalChance(draft.reversalChance)) err("INVALID_REVERSAL_CHANCE", "The reversal chance must be 25%, 33% or 50%.");
   if (typeof draft.publicQuestion !== "string" || draft.publicQuestion.trim().length > MAX_QUESTION_LENGTH) {
     err("INVALID_QUESTION", `The public question must be text of at most ${MAX_QUESTION_LENGTH} characters.`);
   }
@@ -87,7 +95,8 @@ export function begin(draft, deck, ctx) {
     dealt = layout.positions.map((p) => ({ cardId: bySlot.get(p.id).cardId, orientation: bySlot.get(p.id).orientation }));
   } else {
     const order = shuffle(poolCardIds(deck, draft.pool), ctx.rng).slice(0, layout.positions.length);
-    dealt = order.map((cardId) => ({ cardId, orientation: draft.reversalsEnabled ? randomOrientation(ctx.rng) : "upright" }));
+    const chance = REVERSAL_CHANCES[draft.reversalChance];
+    dealt = order.map((cardId) => ({ cardId, orientation: draft.reversalsEnabled ? randomOrientation(ctx.rng, chance) : "upright" }));
   }
   const revision = ctx.baseRevision + 1;
   return ok({
@@ -102,6 +111,7 @@ export function begin(draft, deck, ctx) {
     mode: draft.mode,
     pool: draft.pool,
     reversalsEnabled: draft.reversalsEnabled,
+    reversalChance: draft.reversalChance,
     presentation: {
       showSignificance: draft.showSignificance,
       effectsEnabled: draft.effectsEnabled,
@@ -190,7 +200,7 @@ export function addClarifier(state, command, deck, ctx) {
     orientation = command.orientation ?? "upright";
   } else {
     cardId = remaining[randomInt(remaining.length, ctx.rng)];
-    orientation = command.orientation ?? (state.reversalsEnabled ? randomOrientation(ctx.rng) : "upright");
+    orientation = command.orientation ?? (state.reversalsEnabled ? randomOrientation(ctx.rng, chanceOf(state)) : "upright");
   }
   const slot = { ...clarifierSlot(count + 1), revealed: false, cardId, orientation };
   return advance(state, ctx, "clarifier", slot.id, [...state.slots, slot]);

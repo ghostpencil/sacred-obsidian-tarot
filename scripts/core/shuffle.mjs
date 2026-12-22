@@ -20,7 +20,14 @@ export function shuffle(items, rng) {
   return out;
 }
 
-/** Independent 50% orientation draw. */
-export function randomOrientation(rng) {
-  return randomInt(2, rng) === 0 ? "upright" : "reversed";
+/**
+ * Independent orientation draw: reversed with probability `chance`, from one RNG value. The top
+ * `chance` of [0, 1) is reversed, so at 50% this is the same split as the original coin flip.
+ */
+export function randomOrientation(rng, chance) {
+  if (typeof chance !== "number" || !(chance > 0 && chance < 1)) throw new RangeError("Reversal chance must be a number between 0 and 1");
+  if (typeof rng !== "function") throw new TypeError("randomOrientation needs an RNG function");
+  const r = rng();
+  if (typeof r !== "number" || !(r >= 0 && r < 1)) throw new RangeError("RNG must return a number in [0, 1)");
+  return r >= 1 - chance ? "reversed" : "upright";
 }

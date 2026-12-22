@@ -17,7 +17,7 @@ https://github.com/ghostpencil/sacred-obsidian-tarot/releases/latest/download/mo
 
 Or download the ZIP from [Releases](https://github.com/ghostpencil/sacred-obsidian-tarot/releases) and unpack it into `Data/modules/sacred-obsidian-tarot/`.
 
-Verified on Foundry 14 build 371 (self-hosted). It has not yet been verified on The Forge or in Safari. See [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md).
+Tested on Foundry 14 build 371 (self-hosted) and in use on The Forge. It has not yet been verified in Safari. See [docs/RELEASE_VERIFICATION.md](docs/RELEASE_VERIFICATION.md).
 
 ## Use
 

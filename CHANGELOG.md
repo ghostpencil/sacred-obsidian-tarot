@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- **Chance of a reversed card.** A new GM setting in **Configure Settings → Sacred Obsidian** sets how often a randomly drawn card or random clarifier comes up reversed when a reading allows reversals: **25%**, **33%** (the new default) or **50%** (the previous behaviour). The console shows the chance beside **Allow reversed cards**. Prepared and chosen cards still use their Reversed box, and a reading keeps the chance it began with.
+
 ## 0.2.0
 
 - **The Minor Arcana.** 56 new cards in four suits: Sceptres (Wands), Chalices (Cups), Blades (Swords) and Thrones (Pentacles), Ace to King. The deck now has 78 cards; the 22 Major Arcana are unchanged.

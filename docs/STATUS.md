@@ -1,6 +1,6 @@
 # Project status — resume here
 
-Last updated: 2026-12-22. **v0.2.0 published on GitHub** (owner approved; Minor Arcana, 78-card deck). v0.1.2 and earlier remain available for rollback. Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
+Last updated: 2026-12-22. **v0.2.1 published on GitHub** (owner approved; reversal-chance setting, default 33%). Owner reports 0.2.0 working on The Forge. Earlier releases remain available for rollback. Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
 
 ## Where things stand
 
@@ -8,13 +8,20 @@ Last updated: 2026-12-22. **v0.2.0 published on GitHub** (owner approved; Minor 
 |---|---|
 | 0 Discovery | Done. ADR-0001 approved by owner (gate A) |
 | 1 Core and unit tests | Done |
-| 2 Multiplayer vertical slice | Built and passing locally. Owner deferred the Forge check to the end, so gate B is not formally closed |
+| 2 Multiplayer vertical slice | Built and passing locally; owner reports it working on The Forge (2026-12-22) |
 | 3 Full ceremony | Done, passing locally |
-| 4 Release | **v0.1.2 published** (v0.1.0 first) (owner approved): public repo https://github.com/ghostpencil/sacred-obsidian-tarot and release v0.1.0. **Gate C still open**: Forge, Safari, listening and visual sign-off remain |
+| 4 Release | **v0.2.1 published** (owner approved): public repo https://github.com/ghostpencil/sacred-obsidian-tarot. Owner reports v0.2.0 working on The Forge (2026-12-22). **Still open**: Safari, listening to the effect cues |
 
-Verified on Foundry **14.371** self-hosted, in headless Chromium 156, Firefox 150 and WebKit 26.4 (non-audio only), plus one earlier manual pass in real Chrome 159. Foundry installed the module from the public GitHub manifest URL and the probes pass on that copy. **Nothing has been run on The Forge**, which is the real target.
+Verified on Foundry **14.371** self-hosted, in headless Chromium 156, Firefox 150 and WebKit 26.4 (non-audio only), plus one earlier manual pass in real Chrome 159. Foundry installed the module from the public GitHub manifest URL and the probes pass on that copy. **The Forge** (the real target): the owner reports v0.2.0 working there in use (2026-12-22). That is the owner's report, not a scripted run; no probe has run against The Forge.
 
 Last results (0.1.1, 2026-12-21): 150 unit tests; slice2 29/29, slice3 50/50, long-question 8/8 and slice4 33/33 (12 races) in Chromium; the same in Firefox (slice4 32/32); a manual pass in real Chrome. 0.1.0 results are in `docs/RELEASE_VERIFICATION.md`.
+
+## 0.2.1 changes (reversal chance, owner decision 2026-12-22)
+
+- World setting `reversalChance` (`"25"` | `"33"` | `"50"`, default `"33"`; `REVERSAL_CHANCES` in `ceremony-machine.mjs`). The draft must carry it (`INVALID_REVERSAL_CHANCE`); the private state keeps it so clarifiers use the chance the reading began with; a kept state without it (0.2.0 and earlier) draws at 50%. `randomOrientation(rng, chance)` reverses when the RNG value is in the top `chance` of [0, 1), so 50% matches the old split. Never in the public snapshot. Like every world setting its value reaches all clients; it reveals no card. The console label reads "Allow reversed cards (N%)" and re-renders when the setting changes.
+- Default behaviour change: random reversals drop from 50% to 33% (owner decision, after comparing with physical-deck practice).
+- Probe fix: `slice2.probe.mjs` counted only `the-*` face images, so with the full-deck default its A41a check (and the before-reveal "no face fetched" check) missed Minor Arcana. It now matches any face except the back.
+- Checked: 180 unit tests; Chromium: pools 16/16 (adds R01–R04: setting registered, console label follows it, an ordinary player's write is refused by the server, chance absent from the snapshot), slice2 29/29, slice3 50/50, long-question 8/8, slice4 33/33; Firefox: pools 16/16, slice2 29/29.
 
 ## 0.2.0 changes (Minor Arcana, owner decisions 2026-12-22)
 
@@ -24,7 +31,7 @@ Last results (0.1.1, 2026-12-21): 150 unit tests; slice2 29/29, slice3 50/50, lo
 - **Images (owner decision: option a).** Minor PNG originals are git-ignored and not packaged; they live in the working tree at `assets/decks/sacred-obsidian/cards/*-of-<suit>.png` (copied from the owner's package, checksums verified) and nowhere else in the repo. `runtime.json` lists them in `originalsNotPackaged`; the stage then has no PNG fallback for them (a failed WebP shows the name frame). `build-runtime-images.py` now keeps existing derivatives unless `--force`. Package: 149 files, 104.7 MB.
 - Deck version 1.0.0 → 2.0.0 means a reading begun on 0.1.x cannot be resumed after updating (it can be saved or abandoned): the release notes say to finish readings first.
 - Checked: 168 unit tests; live in Chromium: slice2 29/29, slice3 50/50, long-question 8/8, slice4 33/33, new `pools.probe.mjs` 12/12; Firefox: pools 12/12, slice3 50/50; release build/verify; console checked in real Chrome.
-- Not checked: The Forge, Safari, listening at the table, owner's look at the 56 cards on the stage.
+- Owner reports it working on The Forge (2026-12-22). Not checked: Safari.
 
 ## 0.1.2 changes
 
@@ -78,7 +85,7 @@ Git identity for this repo is set locally to the GitHub no-reply address. Keep i
 
 ## Not yet tested
 
-Forge install and behaviour (manifest URL is ready); Safari; audible audio; real remote-network timing; upgrading from 0.1.0 to 0.1.1 through Foundry's Update button; resume across a real server restart (tested across page reloads only).
+Safari; audible audio; real remote-network timing; upgrading from 0.1.0 to 0.1.1 through Foundry's Update button; resume across a real server restart (tested across page reloads only).
 
 ## How to run things
 

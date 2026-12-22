@@ -111,7 +111,8 @@ async function beginReading(c, layoutId, question) {
   await settle(1500);
 }
 const leaks = (text) => [...CARD_IDS, ...CARD_NAMES].filter((needle) => text.includes(needle));
-const faceRequests = (c) => c.requests.filter((u) => /\/(cards|runtime)\/the-/.test(u)).map((u) => u.split("/").pop());
+// Any card face (every Major and Minor Arcana image), never the shared back.
+const faceRequests = (c) => c.requests.filter((u) => /\/(cards|runtime)\/(?!card-back\.)[a-z0-9-]+\.(png|webp)(\?|$)/.test(u)).map((u) => u.split("/").pop());
 const worldCounts = (c) => ev(c, () => ({
   scenes: game.scenes.size, actors: game.actors.size, items: game.items.size, cards: game.cards.size,
   journal: game.journal.size, playlists: game.playlists.size, messages: game.messages.size, macros: game.macros.size

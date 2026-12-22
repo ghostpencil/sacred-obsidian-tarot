@@ -8,7 +8,7 @@ import { DEFAULT_POOL, POOLS, cardGroups, poolCardIds } from "../core/deck.mjs";
 import { playersCanWriteSettings } from "../foundry/authority.mjs";
 import { CONSOLE_APP_ID, STAGE_APP_ID, TEMPLATES } from "../foundry/constants.mjs";
 import { saveReading } from "../foundry/journal-archive.mjs";
-import { getEndSavePreference } from "../foundry/gm-settings.mjs";
+import { getEndSavePreference, getReversalChance } from "../foundry/gm-settings.mjs";
 import { endChoices } from "../core/end-policy.mjs";
 
 const freshDraft = () => ({
@@ -75,6 +75,7 @@ export function defineGmController(runtime) {
         unsafe,
         blocked: deckError || unsafe,
         maxQuestion: MAX_QUESTION_LENGTH,
+        reversalsLabel: game.i18n.format("SOT.Console.ReversalsWithChance", { chance: getReversalChance() }),
         draft,
         isPrepared: draft.mode === "prepared",
         layouts: LAYOUTS.map((l) => ({ id: l.id, name: l.name, selected: l.id === draft.layoutId })),
@@ -188,6 +189,7 @@ export function defineGmController(runtime) {
         publicQuestion: d.publicQuestion,
         mode: d.mode,
         reversalsEnabled: d.reversalsEnabled,
+        reversalChance: getReversalChance(),
         showSignificance: d.showSignificance,
         effectsEnabled: d.effectsEnabled,
         soundsEnabled: d.soundsEnabled,

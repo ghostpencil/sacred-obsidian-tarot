@@ -126,3 +126,9 @@ The PNGs stay in the package at the owner's request.
 4. **Visual sign-off of the WebP copies** against the PNGs.
 5. **Upgrade path**: only one version exists, so upgrading from 0.1.0 to a later version is untested.
 6. Owner decision still open: keywords-only on the stage, with significance in the enlarged view.
+
+## Later: owner report on The Forge (2026-12-22)
+
+The owner installed and used **v0.2.0 on The Forge** and reports that everything works. This is
+the owner's report from real use, not a scripted run: the probes above have not been run against
+The Forge. Item 1 above is closed on that basis; Safari and listening to the effect cues remain open.

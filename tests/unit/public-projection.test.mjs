@@ -12,7 +12,7 @@ const deck = validateDeck(loadManifest());
 const ctx = { sessionId: "sess-1", controllerId: "gm-1", baseRevision: 3, now: NOW, rng: seeded(1) };
 const cmd = (s, extra = {}) => ({ sessionId: s.sessionId, revision: s.revision, ...extra });
 const preparedDraft = (over = {}) => ({
-  deckId: "sacred-obsidian", pool: "full", layoutId: "four-cardinals", publicQuestion: "What shadows lie along our path?",
+  deckId: "sacred-obsidian", pool: "full", reversalChance: "33", layoutId: "four-cardinals", publicQuestion: "What shadows lie along our path?",
   mode: "prepared", reversalsEnabled: true, showSignificance: true, effectsEnabled: true, soundsEnabled: true,
   selections: [
     { slotId: "s1", cardId: "the-inquisitor", orientation: "upright" },
@@ -287,4 +287,12 @@ test("the reading's deck pool stays private: never in the public snapshot or the
     assert.equal(JSON.stringify(snap).includes(`"${pool}"`), false);
     assert.equal(JSON.stringify(projectArchive(snap, deck, { now: LATER })).includes(`"${pool}"`), false);
   }
+});
+
+test("the reversal chance stays private: never in the public snapshot", () => {
+  const s = startedState({ reversalChance: "25" });
+  assert.equal(s.reversalChance, "25");
+  const snap = projectPublic(s);
+  assert.equal("reversalChance" in snap, false);
+  assert.equal(JSON.stringify(snap).includes("reversalChance"), false);
 });
