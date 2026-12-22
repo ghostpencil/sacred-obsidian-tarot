@@ -12,7 +12,7 @@ const deck = validateDeck(loadManifest());
 const ctx = { sessionId: "sess-1", controllerId: "gm-1", baseRevision: 3, now: NOW, rng: seeded(1) };
 const cmd = (s, extra = {}) => ({ sessionId: s.sessionId, revision: s.revision, ...extra });
 const preparedDraft = (over = {}) => ({
-  deckId: "sacred-obsidian", layoutId: "four-cardinals", publicQuestion: "What shadows lie along our path?",
+  deckId: "sacred-obsidian", pool: "full", layoutId: "four-cardinals", publicQuestion: "What shadows lie along our path?",
   mode: "prepared", reversalsEnabled: true, showSignificance: true, effectsEnabled: true, soundsEnabled: true,
   selections: [
     { slotId: "s1", cardId: "the-inquisitor", orientation: "upright" },
@@ -236,7 +236,7 @@ test("A33: archive lists only revealed cards with their public meanings", () => 
   assert.deepEqual(Object.keys(archive).sort(), ["deckId", "deckName", "deckVersion", "entries", "layoutId", "question", "savedAt", "sessionId"]);
   assert.equal(archive.sessionId, "sess-1");
   assert.equal(archive.question, "What shadows lie along our path?");
-  assert.equal(archive.deckVersion, "1.0.0");
+  assert.equal(archive.deckVersion, "2.0.0");
   assert.equal(archive.savedAt, LATER);
   assert.equal(archive.entries.length, 2);
   const inquisitor = deck.getCard("the-inquisitor");
@@ -276,4 +276,15 @@ test("an ended reading has nothing left to archive: saving must happen before En
   const s = revealed(startedState(), "s1");
   assert.equal(projectArchive(projectPublic(s), deck, { now: LATER }).entries.length, 1);
   assert.equal(projectArchive(projectPublic(end(s, cmd(s), { now: LATER }).state), deck, { now: LATER }).entries.length, 0);
+});
+
+test("the reading's deck pool stays private: never in the public snapshot or the archive", () => {
+  for (const pool of ["full", "major"]) {
+    const s = revealed(startedState({ pool }), "s1");
+    assert.equal(s.pool, pool);
+    const snap = projectPublic(s);
+    assert.equal("pool" in snap, false);
+    assert.equal(JSON.stringify(snap).includes(`"${pool}"`), false);
+    assert.equal(JSON.stringify(projectArchive(snap, deck, { now: LATER })).includes(`"${pool}"`), false);
+  }
 });

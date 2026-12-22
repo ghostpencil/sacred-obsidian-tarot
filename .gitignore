@@ -14,3 +14,9 @@ __pycache__/
 
 # Owner-supplied original audio (embeds the owner's Suno account name): kept locally, not published.
 source-audio/
+
+# Minor Arcana PNG originals (owner decision 2026-12-22): kept locally; the module ships their WebP copies.
+assets/decks/sacred-obsidian/cards/*-of-sceptres.png
+assets/decks/sacred-obsidian/cards/*-of-chalices.png
+assets/decks/sacred-obsidian/cards/*-of-blades.png
+assets/decks/sacred-obsidian/cards/*-of-thrones.png

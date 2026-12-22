@@ -1,7 +1,7 @@
 // The ceremony as a pure state machine.
 //
 // The state returned here is the GM controller's PRIVATE state: it holds every slot's card and
-// orientation, revealed or not, plus the draw mode. It must only ever live in the controlling
+// orientation, revealed or not, plus the draw mode and the deck pool. It must only ever live in the controlling
 // GM's browser memory. Anything shared with other clients goes through public-projection.mjs.
 //
 // Every transition takes the current state plus an explicit command and context, and returns
@@ -10,6 +10,7 @@
 
 import { MAX_CLARIFIERS, clarifierSlot, getLayout } from "./layouts.mjs";
 import { randomInt, randomOrientation, shuffle } from "./shuffle.mjs";
+import { POOLS, poolCardIds } from "./deck.mjs";
 import { ORIENTATIONS, deepFreeze, isIsoInstant, isNonEmptyString, isPlainObject, isRevision } from "./util.mjs";
 
 export const MODES = Object.freeze(["random", "prepared"]);
@@ -31,6 +32,8 @@ export function validateDraft(draft, deck) {
     return { ok: false, errors };
   }
   if (draft.deckId !== deck.id) err("UNKNOWN_DECK", `Deck "${draft.deckId}" is not available.`);
+  const pool = POOLS.includes(draft.pool) ? poolCardIds(deck, draft.pool) : null;
+  if (!pool) err("INVALID_POOL", "Choose the full deck or the Major Arcana.");
   const layout = typeof draft.layoutId === "string" ? getLayout(draft.layoutId) : undefined;
   if (!layout) err("UNKNOWN_LAYOUT", `Spread "${draft.layoutId}" is not available.`);
   if (!MODES.includes(draft.mode)) err("INVALID_MODE", "Mode must be random or prepared.");
@@ -38,7 +41,7 @@ export function validateDraft(draft, deck) {
   if (typeof draft.publicQuestion !== "string" || draft.publicQuestion.trim().length > MAX_QUESTION_LENGTH) {
     err("INVALID_QUESTION", `The public question must be text of at most ${MAX_QUESTION_LENGTH} characters.`);
   }
-  if (layout && layout.positions.length > deck.cards.length) err("DECK_TOO_SMALL", "The deck has fewer cards than the spread needs.");
+  if (layout && pool && layout.positions.length > pool.length) err("DECK_TOO_SMALL", "The deck has fewer cards than the spread needs.");
 
   if (layout && draft.mode === "prepared") {
     const selections = Array.isArray(draft.selections) ? draft.selections : [];
@@ -54,6 +57,7 @@ export function validateDraft(draft, deck) {
       const sel = bySlot.get(pos.id);
       if (!sel) { err("MISSING_SELECTION", `Choose a card for ${pos.label}.`, pos.id); continue; }
       if (typeof sel.cardId !== "string" || !deck.getCard(sel.cardId)) err("UNKNOWN_CARD", `${pos.label} names a card that is not in the deck.`, pos.id);
+      else if (pool && !pool.includes(sel.cardId)) err("CARD_NOT_IN_POOL", `${pos.label} names a card that is not in the chosen deck.`, pos.id);
       else if (usedCards.has(sel.cardId)) err("DUPLICATE_CARD", `${pos.label} repeats a card already chosen.`, pos.id);
       else usedCards.add(sel.cardId);
       if (!ORIENTATIONS.includes(sel.orientation)) err("INVALID_ORIENTATION", `${pos.label} has an invalid orientation.`, pos.id);
@@ -82,7 +86,7 @@ export function begin(draft, deck, ctx) {
     const bySlot = new Map(draft.selections.map((s) => [s.slotId, s]));
     dealt = layout.positions.map((p) => ({ cardId: bySlot.get(p.id).cardId, orientation: bySlot.get(p.id).orientation }));
   } else {
-    const order = shuffle(deck.cards.map((c) => c.id), ctx.rng).slice(0, layout.positions.length);
+    const order = shuffle(poolCardIds(deck, draft.pool), ctx.rng).slice(0, layout.positions.length);
     dealt = order.map((cardId) => ({ cardId, orientation: draft.reversalsEnabled ? randomOrientation(ctx.rng) : "upright" }));
   }
   const revision = ctx.baseRevision + 1;
@@ -96,6 +100,7 @@ export function begin(draft, deck, ctx) {
     layoutId: layout.id,
     publicQuestion: draft.publicQuestion.trim(),
     mode: draft.mode,
+    pool: draft.pool,
     reversalsEnabled: draft.reversalsEnabled,
     presentation: {
       showSignificance: draft.showSignificance,
@@ -148,10 +153,13 @@ export function revealNext(state, command, ctx) {
   return reveal(state, { ...command, slotId: next.id }, ctx);
 }
 
-/** IDs of cards not yet placed in this reading, in deck order. */
+/** The pool a reading draws from. A reading kept by 0.1.x has none: it used the Major Arcana. */
+export const readingPool = (state) => state.pool ?? "major";
+
+/** IDs of cards in this reading's pool not yet placed in it, in deck order. */
 export function remainingCardIds(state, deck) {
   const used = new Set(state.slots.map((s) => s.cardId));
-  return deck.cards.map((c) => c.id).filter((id) => !used.has(id));
+  return (poolCardIds(deck, readingPool(state)) ?? []).filter((id) => !used.has(id));
 }
 
 /**
@@ -176,7 +184,8 @@ export function addClarifier(state, command, deck, ctx) {
   let orientation;
   if (explicit) {
     if (typeof command.cardId !== "string" || !deck.getCard(command.cardId)) return fail("UNKNOWN_CARD", "That card is not in the deck.");
-    if (!remaining.includes(command.cardId)) return fail("CARD_ALREADY_USED", "That card is already part of this reading.");
+    if (state.slots.some((s) => s.cardId === command.cardId)) return fail("CARD_ALREADY_USED", "That card is already part of this reading.");
+    if (!remaining.includes(command.cardId)) return fail("CARD_NOT_IN_POOL", "That card is not in the deck this reading uses.");
     cardId = command.cardId;
     orientation = command.orientation ?? "upright";
   } else {

@@ -13,6 +13,12 @@
       </select>
     </div>
     <div class="form-group">
+      <label for="sot-pool">{{localize "SOT.Console.Pool"}}</label>
+      <select id="sot-pool" name="pool" data-rerender>
+        {{#each pools}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="form-group">
       <label for="sot-question">{{localize "SOT.Console.Question"}}</label>
       <input id="sot-question" name="publicQuestion" type="text" maxlength="{{maxQuestion}}" value="{{draft.publicQuestion}}"
              placeholder="{{localize "SOT.Console.QuestionPlaceholder"}}" autocomplete="off">
@@ -39,7 +45,7 @@
             <label for="sot-pick-{{id}}">{{label}}</label>
             <select id="sot-pick-{{id}}" name="pick-{{id}}" data-pick="{{id}}">
               <option value="">{{localize "SOT.Console.ChooseCard"}}</option>
-              {{#each cards}}<option value="{{id}}"{{#if selected}} selected{{/if}}{{#if taken}} disabled{{/if}}>{{name}}</option>{{/each}}
+              {{#each groups}}<optgroup label="{{label}}">{{#each cards}}<option value="{{id}}"{{#if selected}} selected{{/if}}{{#if taken}} disabled{{/if}}>{{name}}</option>{{/each}}</optgroup>{{/each}}
             </select>
             {{#if @root.draft.reversalsEnabled}}
               <label class="sot-inline"><input type="checkbox" name="rev-{{id}}"{{#if reversed}} checked{{/if}}> {{localize "SOT.Console.ReversedShort"}}</label>
@@ -75,7 +81,7 @@
       <div class="sot-prepared-row">
         <select name="clarifierCard" aria-label="{{localize "SOT.Console.ClarifierHeading"}}"{{#unless canClarify}} disabled{{/unless}}>
           <option value="">{{localize "SOT.Console.ClarifierRandom"}}</option>
-          {{#each remaining}}<option value="{{id}}">{{name}}</option>{{/each}}
+          {{#each remainingGroups}}<optgroup label="{{label}}">{{#each cards}}<option value="{{id}}">{{name}}</option>{{/each}}</optgroup>{{/each}}
         </select>
         {{#if reversalsEnabled}}
           <label class="sot-inline"><input type="checkbox" name="clarifierReversed"{{#unless canClarify}} disabled{{/unless}}> {{localize "SOT.Console.ReversedShort"}}</label>

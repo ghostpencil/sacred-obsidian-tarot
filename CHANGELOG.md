@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- **The Minor Arcana.** 56 new cards in four suits: Sceptres (Wands), Chalices (Cups), Blades (Swords) and Thrones (Pentacles), Ace to King. The deck now has 78 cards; the 22 Major Arcana are unchanged.
+- **Choose the deck for each reading.** The GM console has a new **Deck** choice: **Full deck** (the default) or **Major Arcana only**. Random draws, prepared choices and clarifiers all use it, and a reading keeps the deck it began with. Players are not told which was chosen.
+- Prepared-card and clarifier lists are grouped: Major Arcana, then each suit from Ace to King.
+- The Minor Arcana ship as WebP images only, which keeps the download near 105 MB.
+- Finish or save any reading in progress before updating: a reading begun on 0.1.x cannot be resumed after the update and can only be saved or abandoned.
+
 ## 0.1.2
 
 - **New ceremony ambience.** The procedural drone is replaced by "Vibrating Crystals", an instrumental crystal-resonance loop supplied by the module's owner, at the same quiet level under the reveal cues.

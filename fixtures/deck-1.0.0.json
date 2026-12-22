@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "id": "sacred-obsidian",
+  "name": "Sacred Obsidian — The Emperor’s Tarot",
+  "edition": "Major Arcana",
+  "version": "1.0.0",
+  "description": "Original 22-card campaign deck with Gothic altarpiece imagery suspended within dark psychic crystal. Meanings are creative adaptations of traditional tarot archetypes, not canonical Imperial Tarot definitions.",
+  "cardBack": "cards/card-back.png",
+  "imageWidth": 1024,
+  "imageHeight": 1536,
+  "cards": [
+    {
+      "id": "the-emperor",
+      "sortOrder": 0,
+      "name": "The Emperor",
+      "image": "cards/the-emperor.png",
+      "keywords": [
+        "Authority",
+        "order",
+        "divine purpose"
+      ],
+      "significance": "Established authority, steadfast order and a purpose greater than the individual. It may also ask whose authority deserves allegiance.",
+      "reversedKeywords": [
+        "Authoritarianism",
+        "rigidity",
+        "authority in question"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "the-fool",
+      "sortOrder": 1,
+      "name": "The Fool",
+      "image": "cards/the-fool.png",
+      "keywords": [
+        "Innocence",
+        "risk",
+        "an unknown path"
+      ],
+      "significance": "A beginning, an uncharted path or a leap of faith. Innocence can reveal possibilities that certainty obscures.",
+      "reversedKeywords": [
+        "Recklessness",
+        "hesitation",
+        "misplaced trust"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "the-psyker",
+      "sortOrder": 2,
+      "name": "The Psyker",
+      "image": "cards/the-psyker.png",
+      "keywords": [
+        "Potential",
+        "willpower",
+        "hidden power"
+      ],
+      "significance": "Latent power, trained will and the act of shaping possibility. Power requires mastery and discernment.",
+      "reversedKeywords": [
+        "Uncontrolled power",
+        "blocked potential",
+        "manipulation"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "the-saint",
+      "sortOrder": 3,
+      "name": "The Saint",
+      "image": "cards/the-saint.png",
+      "keywords": [
+        "Faith",
+        "hope",
+        "inspiration"
+      ],
+      "significance": "Faith sustained in darkness, the example of compassion and inspiration when hope is scarce.",
+      "reversedKeywords": [
+        "Doubt",
+        "misplaced faith",
+        "despair"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "the-inquisitor",
+      "sortOrder": 4,
+      "name": "The Inquisitor",
+      "image": "cards/the-inquisitor.png",
+      "keywords": [
+        "Truth",
+        "scrutiny",
+        "judgment"
+      ],
+      "significance": "The pursuit of concealed truth, scrutiny and discernment; the burden of passing judgment.",
+      "reversedKeywords": [
+        "Paranoia",
+        "bias",
+        "misuse of judgment"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "the-confessor",
+      "sortOrder": 5,
+      "name": "The Confessor",
+      "image": "cards/the-confessor.png",
+      "keywords": [
+        "Tradition",
+        "doctrine",
+        "conviction"
+      ],
+      "significance": "Tradition, shared belief, established teaching and the conviction that binds a community.",
+      "reversedKeywords": [
+        "Dogmatism",
+        "conformity",
+        "crisis of belief"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "the-oath",
+      "sortOrder": 6,
+      "name": "The Oath",
+      "image": "cards/the-oath.png",
+      "keywords": [
+        "Loyalty",
+        "commitment",
+        "difficult choices"
+      ],
+      "significance": "A promise or alliance, competing loyalties and the consequences of choices made in devotion.",
+      "reversedKeywords": [
+        "Broken promises",
+        "divided loyalties",
+        "indecision"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "the-crusader",
+      "sortOrder": 7,
+      "name": "The Crusader",
+      "image": "cards/the-crusader.png",
+      "keywords": [
+        "Determination",
+        "conquest",
+        "resolve"
+      ],
+      "significance": "Resolve, forward motion, discipline of purpose and the will to overcome opposition.",
+      "reversedKeywords": [
+        "Stalled advance",
+        "aggression",
+        "loss of direction"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "the-astartes",
+      "sortOrder": 8,
+      "name": "The Astartes",
+      "image": "cards/the-astartes.png",
+      "keywords": [
+        "Courage",
+        "endurance",
+        "discipline"
+      ],
+      "significance": "Courage, endurance and the disciplined application of strength in service of a duty.",
+      "reversedKeywords": [
+        "Exhaustion",
+        "pride",
+        "strength misapplied"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "the-hermit",
+      "sortOrder": 9,
+      "name": "The Hermit",
+      "image": "cards/the-hermit.png",
+      "keywords": [
+        "Introspection",
+        "solitude",
+        "wisdom"
+      ],
+      "significance": "Solitude, self-examination and the patient search for wisdom beyond the noise of others.",
+      "reversedKeywords": [
+        "Isolation",
+        "withdrawal",
+        "refusal of counsel"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "the-wheel-of-fate",
+      "sortOrder": 10,
+      "name": "The Wheel Of Fate",
+      "image": "cards/the-wheel-of-fate.png",
+      "keywords": [
+        "Destiny",
+        "uncertainty",
+        "changing fortunes"
+      ],
+      "significance": "Changing circumstances, cycles, unforeseen turns and the interplay of chance and destiny.",
+      "reversedKeywords": [
+        "Resistance to change",
+        "recurring setbacks",
+        "uncertainty"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "the-judge",
+      "sortOrder": 11,
+      "name": "The Judge",
+      "image": "cards/the-judge.png",
+      "keywords": [
+        "Justice",
+        "balance",
+        "accountability"
+      ],
+      "significance": "Balance, accountability, fairness and the consequences of decisions.",
+      "reversedKeywords": [
+        "Injustice",
+        "imbalance",
+        "evasion of responsibility"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "the-martyr",
+      "sortOrder": 12,
+      "name": "The Martyr",
+      "image": "cards/the-martyr.png",
+      "keywords": [
+        "Sacrifice",
+        "surrender",
+        "perspective"
+      ],
+      "significance": "Sacrifice, suspension of action and the wisdom that comes from surrendering a fixed perspective.",
+      "reversedKeywords": [
+        "Stagnation",
+        "futile sacrifice",
+        "resistance"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "the-reaper",
+      "sortOrder": 13,
+      "name": "The Reaper",
+      "image": "cards/the-reaper.png",
+      "keywords": [
+        "Endings",
+        "transformation",
+        "renewal"
+      ],
+      "significance": "An ending that makes transformation possible. What has passed may nourish what comes next.",
+      "reversedKeywords": [
+        "Clinging to the past",
+        "fear of transition",
+        "stagnation"
+      ],
+      "suggestedEffectFamily": "death"
+    },
+    {
+      "id": "the-alchemist",
+      "sortOrder": 14,
+      "name": "The Alchemist",
+      "image": "cards/the-alchemist.png",
+      "keywords": [
+        "Harmony",
+        "restraint",
+        "reconciliation"
+      ],
+      "significance": "Reconciliation of opposing forces, proportion, patience and harmony achieved through restraint.",
+      "reversedKeywords": [
+        "Disharmony",
+        "excess",
+        "incompatibility"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "the-daemon",
+      "sortOrder": 15,
+      "name": "The Daemon",
+      "image": "cards/the-daemon.png",
+      "keywords": [
+        "Temptation",
+        "corruption",
+        "bondage"
+      ],
+      "significance": "Temptation, corruption, entanglement and the chains of desires that are difficult to relinquish.",
+      "reversedKeywords": [
+        "Release from bondage",
+        "confronting temptation",
+        "painful awareness"
+      ],
+      "suggestedEffectFamily": "corruption"
+    },
+    {
+      "id": "the-fallen-spire",
+      "sortOrder": 16,
+      "name": "The Fallen Spire",
+      "image": "cards/the-fallen-spire.png",
+      "keywords": [
+        "Catastrophe",
+        "disruption",
+        "revelation"
+      ],
+      "significance": "Sudden disruption, the collapse of false certainties and truths exposed when structures fail.",
+      "reversedKeywords": [
+        "Resistance to upheaval",
+        "delayed collapse",
+        "avoided reckoning"
+      ],
+      "suggestedEffectFamily": "corruption"
+    },
+    {
+      "id": "the-astronomican",
+      "sortOrder": 17,
+      "name": "The Astronomican",
+      "image": "cards/the-astronomican.png",
+      "keywords": [
+        "Guidance",
+        "hope",
+        "distant salvation"
+      ],
+      "significance": "A guiding light across uncertainty, renewed hope and a distant point of orientation.",
+      "reversedKeywords": [
+        "Lost direction",
+        "despair",
+        "fading confidence"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "the-warp",
+      "sortOrder": 18,
+      "name": "The Warp",
+      "image": "cards/the-warp.png",
+      "keywords": [
+        "Illusion",
+        "fear",
+        "hidden dangers"
+      ],
+      "significance": "Ambiguity, fear, deceptive appearances and dangers not yet brought into the light.",
+      "reversedKeywords": [
+        "Secrets emerging",
+        "confusion lifting",
+        "uncertainty"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "the-golden-dawn",
+      "sortOrder": 19,
+      "name": "The Golden Dawn",
+      "image": "cards/the-golden-dawn.png",
+      "keywords": [
+        "Enlightenment",
+        "vitality",
+        "triumph"
+      ],
+      "significance": "Clarity, illumination, renewed vitality and the possibility of triumph after hardship.",
+      "reversedKeywords": [
+        "Delayed success",
+        "obscured clarity",
+        "diminished joy"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "the-harbinger",
+      "sortOrder": 20,
+      "name": "The Harbinger",
+      "image": "cards/the-harbinger.png",
+      "keywords": [
+        "Awakening",
+        "reckoning",
+        "a summons"
+      ],
+      "significance": "A summons to awaken, recognition of an approaching reckoning and a call to answer it.",
+      "reversedKeywords": [
+        "Ignored summons",
+        "self-doubt",
+        "unresolved reckoning"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "the-imperium",
+      "sortOrder": 21,
+      "name": "The Imperium",
+      "image": "cards/the-imperium.png",
+      "keywords": [
+        "Completion",
+        "unity",
+        "collective purpose"
+      ],
+      "significance": "Completion, collective purpose, integration and the connection between individual and greater whole.",
+      "reversedKeywords": [
+        "Incompletion",
+        "fragmentation",
+        "unfinished obligations"
+      ],
+      "suggestedEffectFamily": "divine"
+    }
+  ]
+}

@@ -14,17 +14,18 @@ only: it changes no scenes, tokens, actors, rules or Foundry's own sound setting
 
 1. Press **Shift+G**, or open the **Token Controls** group in the left toolbar and click the **eye** icon (*Sacred Obsidian: GM Console*).
 2. Choose a **Spread**. The default is **Four Cardinals** (Preeminent Cardinal, Signifier, Opposition, Final Signifier). You can also pick Single Omen, Threefold or Five-Card Cross.
-3. Type a **Question or title** if you want one. Players see it.
-4. Choose how the cards are drawn:
+3. Choose the **Deck**: the **Full deck** of 78 cards (default) or **Major Arcana only** (22). Random draws, the prepared-card lists and clarifiers all use the deck you choose, and a reading keeps it until it ends. Players are not told which you chose.
+4. Type a **Question or title** if you want one. Players see it.
+5. Choose how the cards are drawn:
    - **Random** shuffles a fresh deck.
-   - **Prepared** lets you choose a card for each position, and optionally mark it reversed. A card chosen for one position is greyed out in the others.
+   - **Prepared** lets you choose a card for each position, and optionally mark it reversed. The lists are grouped: Major Arcana, then each suit from Ace to King. A card chosen for one position is greyed out in the others.
    Players never see which you chose, or that you prepared anything.
-5. Optional: **Allow reversed cards**; turn off **Show keywords and significance**, **Visual effects** or **Sounds**.
-6. Click **Begin Reading** and confirm. Every player's stage opens with the cards face down.
-7. Turn cards over by clicking a face-down card on your stage, with **Reveal** on a position in the console, or with **Reveal Next** to go in spread order. Only you can see the private order in the console.
-8. **Add Clarifier** deals up to three extra face-down cards from the unused deck. Choose a specific card or leave it random.
-9. **Save Reading** writes the revealed cards to a journal entry that players can read. Saving again updates the same entry.
-10. **End Reading** clears the table for everyone, revealed cards included; afterwards only a saved journal entry keeps them. What you are offered depends on **When a reading ends**:
+6. Optional: **Allow reversed cards**; turn off **Show keywords and significance**, **Visual effects** or **Sounds**.
+7. Click **Begin Reading** and confirm. Every player's stage opens with the cards face down.
+8. Turn cards over by clicking a face-down card on your stage, with **Reveal** on a position in the console, or with **Reveal Next** to go in spread order. Only you can see the private order in the console.
+9. **Add Clarifier** deals up to three extra face-down cards from the unused cards of the reading's deck. Choose a specific card or leave it random.
+10. **Save Reading** writes the revealed cards to a journal entry that players can read. Saving again updates the same entry.
+11. **End Reading** clears the table for everyone, revealed cards included; afterwards only a saved journal entry keeps them. What you are offered depends on **When a reading ends**:
     - *Ask each time*: **Save and End** or **End without Saving**.
     - *Always save*: **Save and End** only.
     - *Never save*: **End Reading** only.

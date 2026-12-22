@@ -10,7 +10,7 @@ import { LATER, NOW, loadManifest, seeded } from "./helpers.mjs";
 const deck = validateDeck(loadManifest());
 const paths = createAssetPaths("modules/x/deck", deck);
 const start = (over = {}) => begin({
-  deckId: "sacred-obsidian", layoutId: "threefold", publicQuestion: "Whither?", mode: "prepared", reversalsEnabled: true,
+  deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "Whither?", mode: "prepared", reversalsEnabled: true,
   showSignificance: true, effectsEnabled: true, soundsEnabled: true,
   selections: [
     { slotId: "s1", cardId: "the-inquisitor", orientation: "upright" },

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "sacred-obsidian",
   "name": "Sacred Obsidian — The Emperor’s Tarot",
-  "edition": "Major Arcana",
-  "version": "1.0.0",
-  "description": "Original 22-card campaign deck with Gothic altarpiece imagery suspended within dark psychic crystal. Meanings are creative adaptations of traditional tarot archetypes, not canonical Imperial Tarot definitions.",
+  "edition": "Major and Minor Arcana",
+  "version": "2.0.0",
+  "description": "Original 78-card campaign deck: the 22 Major Arcana and 56 Minor Arcana in four suits (Sceptres, Chalices, Blades and Thrones), with Gothic altarpiece imagery suspended within dark psychic crystal. Meanings are creative adaptations of traditional tarot archetypes, not canonical Imperial Tarot definitions.",
   "cardBack": "cards/card-back.png",
   "imageWidth": 1024,
   "imageHeight": 1536,
@@ -402,6 +402,1238 @@
         "Incompletion",
         "fragmentation",
         "unfinished obligations"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "ace-of-sceptres",
+      "sortOrder": 22,
+      "name": "Ace of Sceptres",
+      "image": "cards/ace-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "ace",
+      "traditionalEquivalent": "Ace of Wands",
+      "keywords": [
+        "Inspiration",
+        "new potential",
+        "initiative"
+      ],
+      "significance": "A spark of will or inspiration opens a new possibility. A calling must be taken up before its promise can become action.",
+      "reversedKeywords": [
+        "Delayed beginning",
+        "lack of direction",
+        "blocked inspiration"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "two-of-sceptres",
+      "sortOrder": 23,
+      "name": "Two of Sceptres",
+      "image": "cards/two-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "two",
+      "traditionalEquivalent": "Two of Wands",
+      "keywords": [
+        "Planning",
+        "decision",
+        "possibility"
+      ],
+      "significance": "The horizon is wider than the present domain. Consider the routes ahead, weigh their risks and choose where to direct your ambition.",
+      "reversedKeywords": [
+        "Indecision",
+        "fear of change",
+        "poor planning"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "three-of-sceptres",
+      "sortOrder": 24,
+      "name": "Three of Sceptres",
+      "image": "cards/three-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "three",
+      "traditionalEquivalent": "Three of Wands",
+      "keywords": [
+        "Expansion",
+        "foresight",
+        "progress"
+      ],
+      "significance": "An enterprise has been set in motion. Its prospects reach beyond familiar boundaries; look ahead, prepare for growth and allow events to unfold.",
+      "reversedKeywords": [
+        "Delays",
+        "limited progress",
+        "unforeseen obstacles"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "four-of-sceptres",
+      "sortOrder": 25,
+      "name": "Four of Sceptres",
+      "image": "cards/four-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "four",
+      "traditionalEquivalent": "Four of Wands",
+      "keywords": [
+        "Celebration",
+        "homecoming",
+        "shared stability"
+      ],
+      "significance": "A milestone is reached and a sanctuary is found. Fellowship, accomplishment and the security of shared purpose deserve recognition.",
+      "reversedKeywords": [
+        "Instability",
+        "disharmony",
+        "unsettled home"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "five-of-sceptres",
+      "sortOrder": 26,
+      "name": "Five of Sceptres",
+      "image": "cards/five-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "five",
+      "traditionalEquivalent": "Five of Wands",
+      "keywords": [
+        "Rivalry",
+        "competition",
+        "conflict"
+      ],
+      "significance": "Different ambitions clash and test one another. Friction may reveal strengths or become needless discord; consider what the struggle serves.",
+      "reversedKeywords": [
+        "Conflict avoidance",
+        "inner tension",
+        "resolution"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "six-of-sceptres",
+      "sortOrder": 27,
+      "name": "Six of Sceptres",
+      "image": "cards/six-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "six",
+      "traditionalEquivalent": "Six of Wands",
+      "keywords": [
+        "Victory",
+        "recognition",
+        "confidence"
+      ],
+      "significance": "Effort is rewarded and achievement recognized by others. Leadership and confidence grow through success; remember the fellowship that helped make it possible.",
+      "reversedKeywords": [
+        "Lack of recognition",
+        "private success",
+        "pride"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "seven-of-sceptres",
+      "sortOrder": 28,
+      "name": "Seven of Sceptres",
+      "image": "cards/seven-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "seven",
+      "traditionalEquivalent": "Seven of Wands",
+      "keywords": [
+        "Conviction",
+        "defense",
+        "perseverance"
+      ],
+      "significance": "A position won must now be defended. Stand by what matters amid opposition, while discerning which battles are truly worth the effort.",
+      "reversedKeywords": [
+        "Overwhelm",
+        "self-doubt",
+        "yielding ground"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "eight-of-sceptres",
+      "sortOrder": 29,
+      "name": "Eight of Sceptres",
+      "image": "cards/eight-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "eight",
+      "traditionalEquivalent": "Eight of Wands",
+      "keywords": [
+        "Momentum",
+        "swift action",
+        "news"
+      ],
+      "significance": "Events move rapidly after a period of preparation. New developments or messages propel a situation forward, demanding timely attention.",
+      "reversedKeywords": [
+        "Delays",
+        "miscommunication",
+        "rushed decisions"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "nine-of-sceptres",
+      "sortOrder": 30,
+      "name": "Nine of Sceptres",
+      "image": "cards/nine-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "nine",
+      "traditionalEquivalent": "Nine of Wands",
+      "keywords": [
+        "Resilience",
+        "vigilance",
+        "endurance"
+      ],
+      "significance": "A weary defender has endured repeated trials, yet still stands. Protect what has been achieved; summon the strength to continue without ignoring the cost.",
+      "reversedKeywords": [
+        "Exhaustion",
+        "defensiveness",
+        "waning resolve"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "ten-of-sceptres",
+      "sortOrder": 31,
+      "name": "Ten of Sceptres",
+      "image": "cards/ten-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "ten",
+      "traditionalEquivalent": "Ten of Wands",
+      "keywords": [
+        "Burden",
+        "responsibility",
+        "overextension"
+      ],
+      "significance": "The weight of duty grows as the journey nears its end. Carrying every obligation alone may obscure the purpose of the work; consider sharing the load.",
+      "reversedKeywords": [
+        "Release of burdens",
+        "burnout",
+        "delegation"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "page-of-sceptres",
+      "sortOrder": 32,
+      "name": "Page of Sceptres",
+      "image": "cards/page-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "page",
+      "traditionalEquivalent": "Page of Wands",
+      "keywords": [
+        "Curiosity",
+        "enthusiasm",
+        "discovery"
+      ],
+      "significance": "A fresh calling or message awakens curiosity and a desire to explore. Enthusiasm seeks direction; an apprentice spirit is ready to learn and begin.",
+      "reversedKeywords": [
+        "Lack of direction",
+        "hesitation",
+        "unfocused enthusiasm"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "knight-of-sceptres",
+      "sortOrder": 33,
+      "name": "Knight of Sceptres",
+      "image": "cards/knight-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "knight",
+      "traditionalEquivalent": "Knight of Wands",
+      "keywords": [
+        "Adventure",
+        "action",
+        "boldness"
+      ],
+      "significance": "A daring spirit sets out with passion and energy. Rapid action can unlock possibilities, but the fire of ambition needs discernment as well as courage.",
+      "reversedKeywords": [
+        "Impulsiveness",
+        "recklessness",
+        "frustration"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "queen-of-sceptres",
+      "sortOrder": 34,
+      "name": "Queen of Sceptres",
+      "image": "cards/queen-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "queen",
+      "traditionalEquivalent": "Queen of Wands",
+      "keywords": [
+        "Confidence",
+        "charisma",
+        "independence"
+      ],
+      "significance": "An independent and charismatic presence inspires others through warmth, courage and creativity. Trust the fire of authentic conviction without diminishing the light of those around you.",
+      "reversedKeywords": [
+        "Self-doubt",
+        "jealousy",
+        "insecurity"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "king-of-sceptres",
+      "sortOrder": 35,
+      "name": "King of Sceptres",
+      "image": "cards/king-of-sceptres.png",
+      "arcana": "minor",
+      "suit": "sceptres",
+      "rank": "king",
+      "traditionalEquivalent": "King of Wands",
+      "keywords": [
+        "Vision",
+        "leadership",
+        "enterprise"
+      ],
+      "significance": "Vision and conviction can unite others in a common purpose. A capable leader acts decisively, inspires confidence and accepts responsibility for the course ahead.",
+      "reversedKeywords": [
+        "Domineering leadership",
+        "impatience",
+        "unrealistic ambition"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "ace-of-chalices",
+      "sortOrder": 36,
+      "name": "Ace of Chalices",
+      "image": "cards/ace-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "ace",
+      "traditionalEquivalent": "Ace of Cups",
+      "keywords": [
+        "Love",
+        "emotional renewal",
+        "compassion"
+      ],
+      "significance": "An open heart receives a new wellspring of compassion, affection or spiritual grace. Allow feeling and connection to flow freely.",
+      "reversedKeywords": [
+        "Emotional blockage",
+        "suppressed feelings",
+        "emptiness"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "two-of-chalices",
+      "sortOrder": 37,
+      "name": "Two of Chalices",
+      "image": "cards/two-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "two",
+      "traditionalEquivalent": "Two of Cups",
+      "keywords": [
+        "Partnership",
+        "mutuality",
+        "attraction"
+      ],
+      "significance": "Two people or forces recognize one another in a bond of mutual respect, kinship or love. Genuine union depends on reciprocity.",
+      "reversedKeywords": [
+        "Imbalance",
+        "misunderstanding",
+        "disconnection"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "three-of-chalices",
+      "sortOrder": 38,
+      "name": "Three of Chalices",
+      "image": "cards/three-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "three",
+      "traditionalEquivalent": "Three of Cups",
+      "keywords": [
+        "Fellowship",
+        "celebration",
+        "community"
+      ],
+      "significance": "Joy and strength arise from shared fellowship. Companions offer mutual encouragement, emotional support and reasons to celebrate.",
+      "reversedKeywords": [
+        "Isolation",
+        "overindulgence",
+        "social disharmony"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "four-of-chalices",
+      "sortOrder": 39,
+      "name": "Four of Chalices",
+      "image": "cards/four-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "four",
+      "traditionalEquivalent": "Four of Cups",
+      "keywords": [
+        "Contemplation",
+        "withdrawal",
+        "missed opportunity"
+      ],
+      "significance": "Discontent or introspection may obscure an offer of connection or possibility. Take time to reflect, but notice what is being offered beyond familiar concerns.",
+      "reversedKeywords": [
+        "Renewed interest",
+        "accepting opportunities",
+        "emerging from withdrawal"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "five-of-chalices",
+      "sortOrder": 40,
+      "name": "Five of Chalices",
+      "image": "cards/five-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "five",
+      "traditionalEquivalent": "Five of Cups",
+      "keywords": [
+        "Grief",
+        "regret",
+        "disappointment"
+      ],
+      "significance": "Loss draws attention to what has fallen and may conceal what remains. Allow grief its place while recognizing that not all hope is lost.",
+      "reversedKeywords": [
+        "Acceptance",
+        "healing",
+        "forgiveness"
+      ],
+      "suggestedEffectFamily": "death"
+    },
+    {
+      "id": "six-of-chalices",
+      "sortOrder": 41,
+      "name": "Six of Chalices",
+      "image": "cards/six-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "six",
+      "traditionalEquivalent": "Six of Cups",
+      "keywords": [
+        "Nostalgia",
+        "innocence",
+        "generosity"
+      ],
+      "significance": "Memories of kindness and simpler times illuminate the present. Reconnect with cherished bonds, offer generosity and learn from the past without being bound to it.",
+      "reversedKeywords": [
+        "Living in the past",
+        "idealization",
+        "moving forward"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "seven-of-chalices",
+      "sortOrder": 42,
+      "name": "Seven of Chalices",
+      "image": "cards/seven-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "seven",
+      "traditionalEquivalent": "Seven of Cups",
+      "keywords": [
+        "Choices",
+        "illusion",
+        "temptation"
+      ],
+      "significance": "Many alluring possibilities appear, but not all are what they seem. Use discernment to separate fantasy and temptation from genuine desire.",
+      "reversedKeywords": [
+        "Clarity",
+        "determination",
+        "overwhelming choices"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "eight-of-chalices",
+      "sortOrder": 43,
+      "name": "Eight of Chalices",
+      "image": "cards/eight-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "eight",
+      "traditionalEquivalent": "Eight of Cups",
+      "keywords": [
+        "Departure",
+        "letting go",
+        "deeper meaning"
+      ],
+      "significance": "Something once valued no longer fulfills a deeper need. Courage may be required to leave the familiar and seek a more meaningful path.",
+      "reversedKeywords": [
+        "Fear of leaving",
+        "avoidance",
+        "returning"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "nine-of-chalices",
+      "sortOrder": 44,
+      "name": "Nine of Chalices",
+      "image": "cards/nine-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "nine",
+      "traditionalEquivalent": "Nine of Cups",
+      "keywords": [
+        "Contentment",
+        "fulfillment",
+        "gratitude"
+      ],
+      "significance": "A cherished wish has been fulfilled or satisfaction is within reach. Appreciate the abundance of the present without confusing indulgence with lasting fulfillment.",
+      "reversedKeywords": [
+        "Dissatisfaction",
+        "overindulgence",
+        "unfulfilled wishes"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "ten-of-chalices",
+      "sortOrder": 45,
+      "name": "Ten of Chalices",
+      "image": "cards/ten-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "ten",
+      "traditionalEquivalent": "Ten of Cups",
+      "keywords": [
+        "Harmony",
+        "belonging",
+        "shared happiness"
+      ],
+      "significance": "Shared love and emotional harmony create a lasting sense of belonging. Peace, fellowship and mutual devotion offer shelter amid uncertainty.",
+      "reversedKeywords": [
+        "Family tension",
+        "disconnection",
+        "fractured harmony"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "page-of-chalices",
+      "sortOrder": 46,
+      "name": "Page of Chalices",
+      "image": "cards/page-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "page",
+      "traditionalEquivalent": "Page of Cups",
+      "keywords": [
+        "Imagination",
+        "intuition",
+        "sensitivity"
+      ],
+      "significance": "An unexpected message or intuitive insight stirs the heart. Remain receptive to emotional discovery, imaginative possibility and the wonder of the unfamiliar.",
+      "reversedKeywords": [
+        "Emotional insecurity",
+        "blocked creativity",
+        "unrealistic expectations"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "knight-of-chalices",
+      "sortOrder": 47,
+      "name": "Knight of Chalices",
+      "image": "cards/knight-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "knight",
+      "traditionalEquivalent": "Knight of Cups",
+      "keywords": [
+        "Devotion",
+        "idealism",
+        "emotional invitation"
+      ],
+      "significance": "A sincere offer, quest or invitation is guided by feeling and ideals. Pursue what inspires the heart while distinguishing genuine devotion from romantic fantasy.",
+      "reversedKeywords": [
+        "Moodiness",
+        "disillusionment",
+        "empty promises"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "queen-of-chalices",
+      "sortOrder": 48,
+      "name": "Queen of Chalices",
+      "image": "cards/queen-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "queen",
+      "traditionalEquivalent": "Queen of Cups",
+      "keywords": [
+        "Compassion",
+        "intuition",
+        "emotional depth"
+      ],
+      "significance": "A receptive and empathetic presence brings understanding beyond words. Trust emotional wisdom, offer care and preserve the inner boundaries that sustain compassion.",
+      "reversedKeywords": [
+        "Emotional overwhelm",
+        "self-neglect",
+        "insecurity"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "king-of-chalices",
+      "sortOrder": 49,
+      "name": "King of Chalices",
+      "image": "cards/king-of-chalices.png",
+      "arcana": "minor",
+      "suit": "chalices",
+      "rank": "king",
+      "traditionalEquivalent": "King of Cups",
+      "keywords": [
+        "Emotional mastery",
+        "diplomacy",
+        "wisdom"
+      ],
+      "significance": "Emotions can be deeply felt without being allowed to rule judgment. A wise, compassionate presence offers steadiness and diplomacy amid tumultuous circumstances.",
+      "reversedKeywords": [
+        "Emotional manipulation",
+        "withdrawal",
+        "instability"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "ace-of-blades",
+      "sortOrder": 50,
+      "name": "Ace of Blades",
+      "image": "cards/ace-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "ace",
+      "traditionalEquivalent": "Ace of Swords",
+      "keywords": [
+        "Clarity",
+        "truth",
+        "breakthrough"
+      ],
+      "significance": "A moment of clarity cuts through confusion. Truth, decisive insight, and the power of reason open a new path.",
+      "reversedKeywords": [
+        "Confusion",
+        "misjudgment",
+        "lack of clarity"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "two-of-blades",
+      "sortOrder": 51,
+      "name": "Two of Blades",
+      "image": "cards/two-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "two",
+      "traditionalEquivalent": "Two of Swords",
+      "keywords": [
+        "Indecision",
+        "stalemate",
+        "difficult choices"
+      ],
+      "significance": "An unresolved choice demands attention. Competing truths or loyalties hold one in balance until uncertainty can be faced.",
+      "reversedKeywords": [
+        "Confusion",
+        "overload",
+        "impasse breaking"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "three-of-blades",
+      "sortOrder": 52,
+      "name": "Three of Blades",
+      "image": "cards/three-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "three",
+      "traditionalEquivalent": "Three of Swords",
+      "keywords": [
+        "Heartbreak",
+        "sorrow",
+        "painful truth"
+      ],
+      "significance": "A painful truth pierces the heart. Grief, separation, or disappointment must be acknowledged before healing can begin.",
+      "reversedKeywords": [
+        "Recovery",
+        "release",
+        "lingering sorrow"
+      ],
+      "suggestedEffectFamily": "death"
+    },
+    {
+      "id": "four-of-blades",
+      "sortOrder": 53,
+      "name": "Four of Blades",
+      "image": "cards/four-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "four",
+      "traditionalEquivalent": "Four of Swords",
+      "keywords": [
+        "Rest",
+        "recovery",
+        "contemplation"
+      ],
+      "significance": "A sanctuary from conflict offers time for rest, reflection, and renewal. Gather strength before returning to the struggle.",
+      "reversedKeywords": [
+        "Restlessness",
+        "burnout",
+        "return to action"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "five-of-blades",
+      "sortOrder": 54,
+      "name": "Five of Blades",
+      "image": "cards/five-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "five",
+      "traditionalEquivalent": "Five of Swords",
+      "keywords": [
+        "Conflict",
+        "discord",
+        "hollow victory"
+      ],
+      "significance": "Victory won through discord or selfishness may cost more than it gains. Consider the consequences of winning at another's expense.",
+      "reversedKeywords": [
+        "Reconciliation",
+        "remorse",
+        "unresolved conflict"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "six-of-blades",
+      "sortOrder": 55,
+      "name": "Six of Blades",
+      "image": "cards/six-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "six",
+      "traditionalEquivalent": "Six of Swords",
+      "keywords": [
+        "Transition",
+        "passage",
+        "recovery"
+      ],
+      "significance": "A difficult passage leads away from turmoil toward calmer shores. Healing and change are possible, even while burdens remain.",
+      "reversedKeywords": [
+        "Resistance to change",
+        "unfinished business",
+        "delay"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "seven-of-blades",
+      "sortOrder": 56,
+      "name": "Seven of Blades",
+      "image": "cards/seven-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "seven",
+      "traditionalEquivalent": "Seven of Swords",
+      "keywords": [
+        "Strategy",
+        "deception",
+        "secrecy"
+      ],
+      "significance": "Hidden motives, clever maneuvering, or independent action shape events. Consider whether secrecy serves wisdom or undermines trust.",
+      "reversedKeywords": [
+        "Confession",
+        "self-deception",
+        "exposure"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "eight-of-blades",
+      "sortOrder": 57,
+      "name": "Eight of Blades",
+      "image": "cards/eight-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "eight",
+      "traditionalEquivalent": "Eight of Swords",
+      "keywords": [
+        "Restriction",
+        "fear",
+        "imprisonment"
+      ],
+      "significance": "Fear and limiting beliefs can make escape seem impossible. Look beyond apparent confinement for choices that remain.",
+      "reversedKeywords": [
+        "Liberation",
+        "new perspective",
+        "self-acceptance"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "nine-of-blades",
+      "sortOrder": 58,
+      "name": "Nine of Blades",
+      "image": "cards/nine-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "nine",
+      "traditionalEquivalent": "Nine of Swords",
+      "keywords": [
+        "Anxiety",
+        "nightmares",
+        "anguish"
+      ],
+      "significance": "Worry, regret, or dread weighs upon the mind. Recognizing the source of suffering may be the first step toward release.",
+      "reversedKeywords": [
+        "Hope",
+        "recovery",
+        "deepening fear"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "ten-of-blades",
+      "sortOrder": 59,
+      "name": "Ten of Blades",
+      "image": "cards/ten-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "ten",
+      "traditionalEquivalent": "Ten of Swords",
+      "keywords": [
+        "Painful endings",
+        "defeat",
+        "release"
+      ],
+      "significance": "An ordeal reaches its painful conclusion. What has ended cannot continue as before; a new dawn may follow acceptance and release.",
+      "reversedKeywords": [
+        "Survival",
+        "recovery",
+        "resisting an ending"
+      ],
+      "suggestedEffectFamily": "death"
+    },
+    {
+      "id": "page-of-blades",
+      "sortOrder": 60,
+      "name": "Page of Blades",
+      "image": "cards/page-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "page",
+      "traditionalEquivalent": "Page of Swords",
+      "keywords": [
+        "Curiosity",
+        "vigilance",
+        "new ideas"
+      ],
+      "significance": "A watchful and inquisitive mind seeks knowledge, truth and new perspectives. Remain alert and question assumptions before acting on incomplete information.",
+      "reversedKeywords": [
+        "Gossip",
+        "restlessness",
+        "scattered thoughts"
+      ],
+      "suggestedEffectFamily": "psychic"
+    },
+    {
+      "id": "knight-of-blades",
+      "sortOrder": 61,
+      "name": "Knight of Blades",
+      "image": "cards/knight-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "knight",
+      "traditionalEquivalent": "Knight of Swords",
+      "keywords": [
+        "Ambition",
+        "conviction",
+        "swift action"
+      ],
+      "significance": "Purpose and determination drive action at great speed. Pursue the truth courageously, while guarding against haste and unnecessary conflict.",
+      "reversedKeywords": [
+        "Impulsiveness",
+        "recklessness",
+        "misdirected effort"
+      ],
+      "suggestedEffectFamily": "martial"
+    },
+    {
+      "id": "queen-of-blades",
+      "sortOrder": 62,
+      "name": "Queen of Blades",
+      "image": "cards/queen-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "queen",
+      "traditionalEquivalent": "Queen of Swords",
+      "keywords": [
+        "Discernment",
+        "honesty",
+        "independence"
+      ],
+      "significance": "Clear boundaries and perceptive judgment reveal what sentiment may obscure. Speak with integrity and balance directness with understanding.",
+      "reversedKeywords": [
+        "Coldness",
+        "bitterness",
+        "harsh judgment"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "king-of-blades",
+      "sortOrder": 63,
+      "name": "King of Blades",
+      "image": "cards/king-of-blades.png",
+      "arcana": "minor",
+      "suit": "blades",
+      "rank": "king",
+      "traditionalEquivalent": "King of Swords",
+      "keywords": [
+        "Reason",
+        "authority",
+        "integrity"
+      ],
+      "significance": "Disciplined thought and impartial judgment bring order to complexity. Exercise authority with ethical clarity and distinguish truth from personal bias.",
+      "reversedKeywords": [
+        "Abuse of power",
+        "rigidity",
+        "manipulation"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "ace-of-thrones",
+      "sortOrder": 64,
+      "name": "Ace of Thrones",
+      "image": "cards/ace-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "ace",
+      "traditionalEquivalent": "Ace of Pentacles",
+      "keywords": [
+        "Opportunity",
+        "prosperity",
+        "material beginnings"
+      ],
+      "significance": "A tangible opportunity appears, offering the seed of stability, prosperity or meaningful work. Careful cultivation can turn possibility into lasting achievement.",
+      "reversedKeywords": [
+        "Missed opportunity",
+        "instability",
+        "poor planning"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "two-of-thrones",
+      "sortOrder": 65,
+      "name": "Two of Thrones",
+      "image": "cards/two-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "two",
+      "traditionalEquivalent": "Two of Pentacles",
+      "keywords": [
+        "Balance",
+        "adaptability",
+        "competing responsibilities"
+      ],
+      "significance": "Changing circumstances require flexibility and the careful balancing of resources, duties or priorities. Remain responsive without losing sight of what matters.",
+      "reversedKeywords": [
+        "Overcommitment",
+        "disorganization",
+        "imbalance"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "three-of-thrones",
+      "sortOrder": 66,
+      "name": "Three of Thrones",
+      "image": "cards/three-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "three",
+      "traditionalEquivalent": "Three of Pentacles",
+      "keywords": [
+        "Craftsmanship",
+        "collaboration",
+        "achievement"
+      ],
+      "significance": "Skill and cooperation transform a shared vision into something tangible. Value the expertise of others and the patient work of building together.",
+      "reversedKeywords": [
+        "Poor teamwork",
+        "lack of skill",
+        "misalignment"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "four-of-thrones",
+      "sortOrder": 67,
+      "name": "Four of Thrones",
+      "image": "cards/four-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "four",
+      "traditionalEquivalent": "Four of Pentacles",
+      "keywords": [
+        "Security",
+        "control",
+        "possessiveness"
+      ],
+      "significance": "The desire to preserve stability, wealth or power may offer protection but can also become a source of confinement. Consider what is worth holding and what must be released.",
+      "reversedKeywords": [
+        "Generosity",
+        "insecurity",
+        "excessive attachment"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "five-of-thrones",
+      "sortOrder": 68,
+      "name": "Five of Thrones",
+      "image": "cards/five-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "five",
+      "traditionalEquivalent": "Five of Pentacles",
+      "keywords": [
+        "Hardship",
+        "poverty",
+        "isolation"
+      ],
+      "significance": "Material hardship or exclusion may leave one feeling abandoned. Seek shelter, connection and support that may be closer than they first appear.",
+      "reversedKeywords": [
+        "Recovery",
+        "renewed support",
+        "persistent hardship"
+      ],
+      "suggestedEffectFamily": "death"
+    },
+    {
+      "id": "six-of-thrones",
+      "sortOrder": 69,
+      "name": "Six of Thrones",
+      "image": "cards/six-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "six",
+      "traditionalEquivalent": "Six of Pentacles",
+      "keywords": [
+        "Generosity",
+        "reciprocity",
+        "charity"
+      ],
+      "significance": "Resources change hands through generosity, aid or obligation. Consider the balance of giving and receiving and the power inherent in both.",
+      "reversedKeywords": [
+        "Unequal exchange",
+        "strings attached",
+        "self-serving charity"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "seven-of-thrones",
+      "sortOrder": 70,
+      "name": "Seven of Thrones",
+      "image": "cards/seven-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "seven",
+      "traditionalEquivalent": "Seven of Pentacles",
+      "keywords": [
+        "Patience",
+        "cultivation",
+        "reflection"
+      ],
+      "significance": "Long effort begins to bear fruit, yet the harvest may not be ready. Assess what has been built and whether continued investment of effort serves its purpose.",
+      "reversedKeywords": [
+        "Impatience",
+        "wasted effort",
+        "poor returns"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "eight-of-thrones",
+      "sortOrder": 71,
+      "name": "Eight of Thrones",
+      "image": "cards/eight-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "eight",
+      "traditionalEquivalent": "Eight of Pentacles",
+      "keywords": [
+        "Diligence",
+        "craftsmanship",
+        "mastery"
+      ],
+      "significance": "Focused practice and attention to detail refine skill into mastery. Repeated, careful effort turns raw material into lasting value.",
+      "reversedKeywords": [
+        "Perfectionism",
+        "lack of focus",
+        "uninspired work"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "nine-of-thrones",
+      "sortOrder": 72,
+      "name": "Nine of Thrones",
+      "image": "cards/nine-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "nine",
+      "traditionalEquivalent": "Nine of Pentacles",
+      "keywords": [
+        "Independence",
+        "abundance",
+        "refinement"
+      ],
+      "significance": "Discipline and self-reliance yield a measure of freedom, stability and cultivated enjoyment. Appreciate what has been earned without becoming defined by possessions.",
+      "reversedKeywords": [
+        "Dependence",
+        "overwork",
+        "superficial prosperity"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "ten-of-thrones",
+      "sortOrder": 73,
+      "name": "Ten of Thrones",
+      "image": "cards/ten-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "ten",
+      "traditionalEquivalent": "Ten of Pentacles",
+      "keywords": [
+        "Legacy",
+        "inheritance",
+        "stability"
+      ],
+      "significance": "Resources, knowledge and traditions endure across generations. Seek lasting foundations that sustain family, community or those who follow.",
+      "reversedKeywords": [
+        "Family discord",
+        "unstable foundations",
+        "broken legacy"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "page-of-thrones",
+      "sortOrder": 74,
+      "name": "Page of Thrones",
+      "image": "cards/page-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "page",
+      "traditionalEquivalent": "Page of Pentacles",
+      "keywords": [
+        "Learning",
+        "opportunity",
+        "practical ambition"
+      ],
+      "significance": "A tangible prospect invites study, training and careful preparation. Curiosity and disciplined effort can transform a modest beginning into lasting achievement.",
+      "reversedKeywords": [
+        "Procrastination",
+        "lack of direction",
+        "missed opportunity"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "knight-of-thrones",
+      "sortOrder": 75,
+      "name": "Knight of Thrones",
+      "image": "cards/knight-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "knight",
+      "traditionalEquivalent": "Knight of Pentacles",
+      "keywords": [
+        "Reliability",
+        "diligence",
+        "discipline"
+      ],
+      "significance": "Steady, responsible action sustains progress even when rewards are distant. Value dependable effort and commitment, without allowing routine to become stagnation.",
+      "reversedKeywords": [
+        "Stagnation",
+        "inflexibility",
+        "work without purpose"
+      ],
+      "suggestedEffectFamily": "fate"
+    },
+    {
+      "id": "queen-of-thrones",
+      "sortOrder": 76,
+      "name": "Queen of Thrones",
+      "image": "cards/queen-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "queen",
+      "traditionalEquivalent": "Queen of Pentacles",
+      "keywords": [
+        "Resourcefulness",
+        "security",
+        "practical care"
+      ],
+      "significance": "Nurturing others and tending the material world can create a stable, generous sanctuary. Balance practical responsibilities with care for oneself.",
+      "reversedKeywords": [
+        "Self-neglect",
+        "insecurity",
+        "overprotectiveness"
+      ],
+      "suggestedEffectFamily": "divine"
+    },
+    {
+      "id": "king-of-thrones",
+      "sortOrder": 77,
+      "name": "King of Thrones",
+      "image": "cards/king-of-thrones.png",
+      "arcana": "minor",
+      "suit": "thrones",
+      "rank": "king",
+      "traditionalEquivalent": "King of Pentacles",
+      "keywords": [
+        "Prosperity",
+        "leadership",
+        "stability"
+      ],
+      "significance": "Experience, disciplined stewardship and practical wisdom create lasting prosperity. Use resources and authority responsibly to sustain what has been built.",
+      "reversedKeywords": [
+        "Greed",
+        "materialism",
+        "misuse of resources"
       ],
       "suggestedEffectFamily": "divine"
     }

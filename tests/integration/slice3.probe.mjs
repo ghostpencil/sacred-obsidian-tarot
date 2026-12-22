@@ -160,7 +160,7 @@ try {
   const warpSeen = await sightings(a, ["the-warp", "The Warp"], mark.a);
   check("A17", "explicit clarifier: a new concealed card in its own labelled row; its identity is not sent to players", c1.clarifierHeading === "Clarifiers" && c1.slots.at(-1).group === "clarifiers" && c1.slots.at(-1).label === "Clarifier 1" && !c1.slots.at(-1).revealed && warpSeen.length === 0, { last: c1.slots.at(-1), warpSeen });
   const clarifierOptions = await ev(gm, (sel) => [...document.querySelector(`${sel} [name="clarifierCard"]`).options].map((o) => o.value), CONSOLE);
-  check("A17b", "the clarifier selector offers only unused cards", [...pickedIds, "the-warp"].every((id) => !clarifierOptions.includes(id)) && clarifierOptions.length === 1 + 22 - 5, { count: clarifierOptions.length });
+  check("A17b", "the clarifier selector offers only unused cards", [...pickedIds, "the-warp"].every((id) => !clarifierOptions.includes(id)) && clarifierOptions.length === 1 + 78 - 5, { count: clarifierOptions.length });
   await clickConsole(gm, "addClarifier");
   await settle(1300);
   await clickConsole(gm, "addClarifier");

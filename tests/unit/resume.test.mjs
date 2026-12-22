@@ -11,7 +11,7 @@ import { NOW, loadManifest, seeded } from "./helpers.mjs";
 // private is ever written to shared storage.
 
 const deck = validateDeck(loadManifest());
-const draft = (over = {}) => ({ deckId: "sacred-obsidian", layoutId: "threefold", publicQuestion: "Whither?", mode: "random", reversalsEnabled: true, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [], ...over });
+const draft = (over = {}) => ({ deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "Whither?", mode: "random", reversalsEnabled: true, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [], ...over });
 
 /** A browser-local keep that round-trips through JSON, like localStorage. */
 function browserKeep() {
@@ -221,4 +221,29 @@ test("without a keep the controller behaves as before", async () => {
   const controller = createCeremonyController({ store, deck, userId: "gm-1", rng: seeded(1), now: () => NOW, newSessionId: () => "s-x" });
   okay(await controller.begin(draft()));
   assert.equal(controller.canResume(), false);
+});
+
+test("a full-deck reading resumes with its pool, so clarifiers still come from all 78 cards", async () => {
+  const { client } = world();
+  const first = client("gm-1");
+  okay(await first.controller.begin(draft({ mode: "prepared", selections: [
+    { slotId: "s1", cardId: "ace-of-blades", orientation: "upright" },
+    { slotId: "s2", cardId: "the-fool", orientation: "upright" },
+    { slotId: "s3", cardId: "ten-of-thrones", orientation: "reversed" }
+  ] })));
+  const reloaded = client("gm-1", first.keep);
+  okay(await reloaded.controller.resume());
+  assert.equal(reloaded.controller.privateView().pool, "full");
+  okay(await reloaded.controller.addClarifier({ cardId: "page-of-chalices" }));
+  assert.equal(reloaded.controller.privateView().slots.at(-1).cardId, "page-of-chalices");
+});
+
+test("a kept reading naming an unknown pool is not resumed", async () => {
+  const { client } = world();
+  const first = client("gm-1");
+  okay(await first.controller.begin(draft()));
+  const kept = JSON.parse(first.keep.box.text);
+  first.keep.box.text = JSON.stringify(kept.map((s) => ({ ...s, pool: "minor" })));
+  const reloaded = client("gm-1", first.keep);
+  assert.equal(reloaded.controller.canResume(), false);
 });

@@ -4,12 +4,15 @@ import { validateDeck } from "../../scripts/core/deck.mjs";
 import {
   validateDraft, begin, reveal, revealNext, addClarifier, end, remainingCardIds
 } from "../../scripts/core/ceremony-machine.mjs";
-import { APPROVED_IDS, LATER, NOW, loadManifest, scripted, seeded } from "./helpers.mjs";
+import { APPROVED_IDS, LATER, MINOR_IDS, NOW, loadManifest, scripted, seeded } from "./helpers.mjs";
 
 const deck = validateDeck(loadManifest());
 
+// The tests below keep the Major-Arcana-only behaviour of 0.1.x as a regression suite; the full
+// deck has its own section at the end.
 const draft = (over = {}) => ({
   deckId: "sacred-obsidian",
+  pool: "major",
   layoutId: "four-cardinals",
   publicQuestion: "What shadows lie along our path?",
   mode: "random",
@@ -105,7 +108,7 @@ test("begin creates an active session one revision above the base, all slots con
   assert.equal(s.controllerId, "gm-1");
   assert.equal(s.revision, 11);
   assert.equal(s.deckId, "sacred-obsidian");
-  assert.equal(s.deckVersion, "1.0.0");
+  assert.equal(s.deckVersion, "2.0.0");
   assert.equal(s.layoutId, "four-cardinals");
   assert.equal(s.updatedAt, NOW);
   assert.deepEqual(s.lastEvent, { id: "sess-1:11", kind: "begin" });
@@ -346,4 +349,81 @@ test("A36: the next reading starts above the ended revision with a fresh deck", 
   assert.equal(second.sessionId, "sess-2");
   assert.equal(remainingCardIds(second, deck).length, 18);
   fails(reveal(second, cmd(first, { slotId: "s1" }), { now: LATER }), "WRONG_SESSION");
+});
+
+// ------------------------------------------------------------------ deck pools (owner decision 2026-12-22)
+
+const full = (over = {}) => draft({ pool: "full", ...over });
+const isMinor = (id) => MINOR_IDS.includes(id);
+
+test("a draft must name a known pool", () => {
+  const codes = (d) => validateDraft(d, deck).errors.map((e) => e.code);
+  assert.deepEqual(codes(full()), []);
+  assert.deepEqual(codes(draft({ pool: undefined })), ["INVALID_POOL"]);
+  assert.deepEqual(codes(draft({ pool: "minor" })), ["INVALID_POOL"]);
+  assert.deepEqual(codes(draft({ pool: "toString" })), ["INVALID_POOL"]);
+});
+
+test("the private state remembers the pool the reading was begun with", () => {
+  assert.equal(started(full()).pool, "full");
+  assert.equal(started().pool, "major");
+});
+
+test("full deck: random readings draw from all 78 cards, never repeating within a reading", () => {
+  const rng = seeded(7);
+  const seen = new Set();
+  for (let i = 0; i < 400; i++) {
+    const s = started(full({ layoutId: "five-card-cross" }), ctx({ rng, sessionId: `f-${i}` }));
+    assert.equal(new Set(s.slots.map((x) => x.cardId)).size, 5);
+    s.slots.forEach((x) => seen.add(x.cardId));
+  }
+  assert.equal(seen.size, 78);
+});
+
+test("Major Arcana pool never deals or offers a minor card", () => {
+  const rng = seeded(11);
+  for (let i = 0; i < 200; i++) {
+    let s = started(draft({ layoutId: "five-card-cross" }), ctx({ rng, sessionId: `m-${i}` }));
+    for (let c = 0; c < 3; c++) s = addClarifier(s, cmd(s), deck, { now: LATER, rng }).state;
+    assert.ok(!s.slots.some((x) => isMinor(x.cardId)), `reading ${i} dealt a minor card`);
+  }
+  const s = started();
+  assert.deepEqual(remainingCardIds(s, deck), APPROVED_IDS.filter((id) => !s.slots.some((x) => x.cardId === id)));
+});
+
+test("full deck: remaining cards are the unused ones of all 78", () => {
+  const s = started(prepared(["ace-of-sceptres", "the-fool", "king-of-thrones", "the-warp"], { pool: "full" }));
+  const remaining = remainingCardIds(s, deck);
+  assert.equal(remaining.length, 74);
+  assert.ok(!remaining.includes("ace-of-sceptres") && !remaining.includes("the-fool"));
+});
+
+test("prepared: a minor card is accepted from the full deck and refused from Major Arcana", () => {
+  const picks = ["ace-of-sceptres", "the-saint", "queen-of-blades", "the-warp"];
+  assert.equal(validateDraft(prepared(picks, { pool: "full" }), deck).ok, true);
+  assert.deepEqual(validateDraft(prepared(picks), deck).errors.map((e) => `${e.code}:${e.slotId}`), ["CARD_NOT_IN_POOL:s1", "CARD_NOT_IN_POOL:s3"]);
+  assert.deepEqual(started(prepared(picks, { pool: "full" })).slots.map((x) => x.cardId), picks);
+});
+
+test("clarifiers: an explicit card must be in the reading's pool", () => {
+  const m = started();
+  fails(addClarifier(m, cmd(m, { cardId: "two-of-chalices" }), deck, { now: LATER, rng: scripted([]) }), "CARD_NOT_IN_POOL");
+  const f = started(full());
+  const r = addClarifier(f, cmd(f, { cardId: "two-of-chalices" }), deck, { now: LATER, rng: scripted([]) });
+  assert.equal(r.state.slots.at(-1).cardId, "two-of-chalices");
+});
+
+test("a reading kept by 0.1.x (no pool) carries on with the Major Arcana", () => {
+  const { pool, ...old } = started();
+  assert.equal(pool, "major");
+  assert.equal(remainingCardIds(old, deck).length, 18);
+  assert.ok(!remainingCardIds(old, deck).some(isMinor));
+  fails(addClarifier(old, cmd(old, { cardId: "ace-of-blades" }), deck, { now: LATER, rng: scripted([]) }), "CARD_NOT_IN_POOL");
+});
+
+test("a spread larger than the chosen pool is refused", () => {
+  const cards = loadManifest().cards;
+  const small = validateDeck({ ...loadManifest(), cards: [...cards.slice(0, 3), ...cards.slice(22, 30)] });
+  assert.deepEqual(validateDraft(draft({ deckId: small.id, layoutId: "five-card-cross" }), small).errors.map((e) => e.code), ["DECK_TOO_SMALL"]);
+  assert.equal(validateDraft(full({ layoutId: "five-card-cross" }), small).ok, true);
 });

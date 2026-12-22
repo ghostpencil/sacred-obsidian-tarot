@@ -54,6 +54,11 @@ def package_files() -> dict[str, Path]:
         for path in sorted((ROOT / folder).rglob("*")):
             if path.is_file():
                 files[path.relative_to(ROOT).as_posix()] = path
+    # Owner decision 2026-12-22: Minor Arcana PNGs stay with the owner; their WebP copies ship.
+    deck_dir = "assets/decks/sacred-obsidian"
+    runtime = json.loads((ROOT / deck_dir / "runtime.json").read_text(encoding="utf-8"))
+    for rel in runtime.get("originalsNotPackaged", []):
+        files.pop(f"{deck_dir}/{rel}", None)
     missing = [name for name, path in files.items() if not path.is_file()]
     if missing:
         raise SystemExit(f"missing from the working copy: {missing}")
@@ -144,10 +149,19 @@ def verify(zip_path: Path) -> list[str]:
         deck = json.loads(read(f"{deck_dir}/deck.json"))
         size = (deck["imageWidth"], deck["imageHeight"])
         ids = [card["id"] for card in deck["cards"]]
-        if len(ids) != 22 or len(set(ids)) != 22:
-            problems.append(f"deck has {len(ids)} cards / {len(set(ids))} unique ids")
-        originals = [deck["cardBack"], *[card["image"] for card in deck["cards"]]]
+        minors = [card for card in deck["cards"] if card.get("arcana") == "minor"]
+        if len(ids) != 78 or len(set(ids)) != 78 or len(minors) != 56:
+            problems.append(f"deck has {len(ids)} cards / {len(set(ids))} unique ids / {len(minors)} minor")
         runtime = json.loads(read(f"{deck_dir}/runtime.json")) if f"{deck_dir}/runtime.json" in names else {"derivatives": {}}
+        kept_back = set(runtime.get("originalsNotPackaged", []))
+        if kept_back != {card["image"] for card in minors}:
+            problems.append("runtime.json originalsNotPackaged is not exactly the Minor Arcana PNGs")
+        originals = [rel for rel in [deck["cardBack"], *[card["image"] for card in deck["cards"]]] if rel not in kept_back]
+        for rel in kept_back:
+            if f"{deck_dir}/{rel}" in names:
+                problems.append(f"{rel}: owner-kept original was packaged")
+            if rel not in runtime["derivatives"]:
+                problems.append(f"{rel}: no runtime derivative, so the card has no image")
         images = [*originals, *runtime["derivatives"].values()]
         for rel in images:
             name = f"{deck_dir}/{rel}"

@@ -1,8 +1,8 @@
 # Sacred Obsidian — The Emperor's Tarot
 
-A Foundry VTT module for a GM-led, synchronised tarot reading ceremony, using an original 22-card Major Arcana deck made for one campaign. It works with any game system. Players watch the reading and the GM alone interprets it: the module has no game rules and generates no interpretations.
+A Foundry VTT module for a GM-led, synchronised tarot reading ceremony, using an original 78-card deck made for one campaign: 22 Major Arcana and 56 Minor Arcana in four suits (Sceptres, Chalices, Blades and Thrones). It works with any game system. Players watch the reading and the GM alone interprets it: the module has no game rules and generates no interpretations.
 
-- Four spreads: Single Omen, Threefold, Four Cardinals (default), Five-Card Cross. Random or prepared draws, optional reversed cards, up to three clarifiers.
+- Four spreads: Single Omen, Threefold, Four Cardinals (default), Five-Card Cross. Draw from the full deck (default) or the Major Arcana only; random or prepared draws, optional reversed cards, up to three clarifiers.
 - Every player sees the same deal and reveals at the same moment. Prepared cards, their order and orientation stay in the GM's browser until each card is turned.
 - Each player controls their own mute, volume and reduced motion. The module never touches Foundry's own audio settings.
 - Save a reading to a journal entry players can read. Ending a reading clears the table for everyone; a GM setting decides whether it is saved first (ask, always or never).

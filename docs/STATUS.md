@@ -1,6 +1,6 @@
 # Project status — resume here
 
-Last updated: 2026-12-21. **v0.1.2 published on GitHub** (owner approved; new ambient loop; package sha256 2152b6a1…43a0). v0.1.1 and v0.1.0 remain available for rollback. Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
+Last updated: 2026-12-22. **v0.2.0 published on GitHub** (owner approved; Minor Arcana, 78-card deck). v0.1.2 and earlier remain available for rollback. Read this first in a new session, then `CLAUDE.md`, `docs/BEHAVIOR_CONTRACT.md`, `docs/adr/ADR-0001-slice0-findings.md` and `docs/RELEASE_VERIFICATION.md`.
 
 ## Where things stand
 
@@ -15,6 +15,16 @@ Last updated: 2026-12-21. **v0.1.2 published on GitHub** (owner approved; new am
 Verified on Foundry **14.371** self-hosted, in headless Chromium 156, Firefox 150 and WebKit 26.4 (non-audio only), plus one earlier manual pass in real Chrome 159. Foundry installed the module from the public GitHub manifest URL and the probes pass on that copy. **Nothing has been run on The Forge**, which is the real target.
 
 Last results (0.1.1, 2026-12-21): 150 unit tests; slice2 29/29, slice3 50/50, long-question 8/8 and slice4 33/33 (12 races) in Chromium; the same in Firefox (slice4 32/32); a manual pass in real Chrome. 0.1.0 results are in `docs/RELEASE_VERIFICATION.md`.
+
+## 0.2.0 changes (Minor Arcana, owner decisions 2026-12-22)
+
+- **Deck 2.0.0: 78 cards.** The 56 supplied Minor Arcana records were appended verbatim after the 22 majors (sortOrder 22–77); majors are byte-identical to deck 1.0.0 (`fixtures/deck-1.0.0.json` pins them in a test). Minor records carry `arcana: "minor"`, `suit`, `rank`, `traditionalEquivalent`; majors have no `arcana` and count as major. Edition "Major and Minor Arcana", description updated (owner approved). Text, keywords, meanings and effect families ship exactly as supplied (owner decision; only existing sounds are used).
+- **Pools.** `POOLS = ["full", "major"]`, default `full` (owner decision). The draft must name one (`INVALID_POOL`); random draws, prepared choices (`CARD_NOT_IN_POOL`) and clarifiers use it; the private state keeps `pool`, never projected or archived. A kept state without `pool` (0.1.x) is treated as major. Resume refuses an unknown pool.
+- **Console.** New **Deck** select under Spread; prepared and clarifier lists use `<optgroup>`s: Major Arcana, then each suit ace to king (`cardGroups`).
+- **Images (owner decision: option a).** Minor PNG originals are git-ignored and not packaged; they live in the working tree at `assets/decks/sacred-obsidian/cards/*-of-<suit>.png` (copied from the owner's package, checksums verified) and nowhere else in the repo. `runtime.json` lists them in `originalsNotPackaged`; the stage then has no PNG fallback for them (a failed WebP shows the name frame). `build-runtime-images.py` now keeps existing derivatives unless `--force`. Package: 149 files, 104.7 MB.
+- Deck version 1.0.0 → 2.0.0 means a reading begun on 0.1.x cannot be resumed after updating (it can be saved or abandoned): the release notes say to finish readings first.
+- Checked: 168 unit tests; live in Chromium: slice2 29/29, slice3 50/50, long-question 8/8, slice4 33/33, new `pools.probe.mjs` 12/12; Firefox: pools 12/12, slice3 50/50; release build/verify; console checked in real Chrome.
+- Not checked: The Forge, Safari, listening at the table, owner's look at the 56 cards on the stage.
 
 ## 0.1.2 changes
 
@@ -91,6 +101,7 @@ node tests/integration/slice2.probe.mjs
 node tests/integration/slice3.probe.mjs
 node tests/integration/long-question.probe.mjs
 node tests/integration/slice4.probe.mjs
+node tests/integration/pools.probe.mjs
 ```
 
 `playwright-core` 1.60.0 is in a temporary folder. If it is gone, reinstall it with `npm install playwright-core@1.60.0` in any scratch directory, then `npx playwright-core install firefox webkit`. Run the probes one after another, not together (they share accounts).

@@ -11,7 +11,7 @@ import { LATER, NOW, loadManifest, readJson, seeded } from "./helpers.mjs";
 
 const deck = validateDeck(loadManifest());
 const draft = (over = {}) => ({
-  deckId: "sacred-obsidian", layoutId: "threefold", publicQuestion: "Whither?", mode: "prepared", reversalsEnabled: true,
+  deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "Whither?", mode: "prepared", reversalsEnabled: true,
   showSignificance: true, effectsEnabled: true, soundsEnabled: true,
   selections: [
     { slotId: "s1", cardId: "the-inquisitor", orientation: "upright" }, // fate
@@ -141,7 +141,7 @@ test("archive HTML lists revealed cards with orientation and public meaning only
   assert.ok(html.includes(deck.getCard("the-daemon").reversedKeywords[0]));
   assert.equal(html.includes(deck.getCard("the-daemon").significance), false, "no upright significance for a reversed card");
   for (const canary of ["The Reaper", "the-reaper", "prepared", "gm-1"]) assert.equal(html.includes(canary), false, `leaked ${canary}`);
-  assert.match(html, /1\.0\.0/);
+  assert.match(html, /2\.0\.0/);
   assert.match(html, /2026-12-20/);
 });
 
@@ -183,6 +183,18 @@ test("runtime derivatives replace only the files they list; originals stay reach
   assert.equal(paths.back, "modules/x/deck/runtime/card-back.webp");
   assert.equal(paths.face("the-saint"), "modules/x/deck/cards/the-saint.png");
   assert.equal(paths.original("the-fool"), "modules/x/deck/cards/the-fool.png");
+});
+
+test("a card whose original is not packaged has no fallback, so a failed image goes straight to the plain frame", () => {
+  const paths = createAssetPaths("modules/x/deck", deck, {
+    derivatives: { "cards/ace-of-blades.png": "runtime/ace-of-blades.webp", "cards/the-fool.png": "runtime/the-fool.webp" },
+    originalsNotPackaged: ["cards/ace-of-blades.png"]
+  });
+  assert.equal(paths.face("ace-of-blades"), "modules/x/deck/runtime/ace-of-blades.webp");
+  assert.equal(paths.original("ace-of-blades"), null);
+  assert.equal(paths.original("the-fool"), "modules/x/deck/cards/the-fool.png");
+  const odd = createAssetPaths("modules/x/deck", deck, { derivatives: {}, originalsNotPackaged: "cards/the-fool.png" });
+  assert.equal(odd.original("the-fool"), "modules/x/deck/cards/the-fool.png", "a malformed list is ignored");
 });
 
 test("unsafe or malformed derivative entries are ignored", () => {

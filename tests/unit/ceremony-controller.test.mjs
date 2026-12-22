@@ -7,7 +7,7 @@ import { createCeremonyController } from "../../scripts/core/ceremony-controller
 import { NOW, loadManifest, seeded } from "./helpers.mjs";
 
 const deck = validateDeck(loadManifest());
-const draft = (over = {}) => ({ deckId: "sacred-obsidian", layoutId: "threefold", publicQuestion: "Whither?", mode: "random", reversalsEnabled: false, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [], ...over });
+const draft = (over = {}) => ({ deckId: "sacred-obsidian", pool: "full", layoutId: "threefold", publicQuestion: "Whither?", mode: "random", reversalsEnabled: false, showSignificance: true, effectsEnabled: true, soundsEnabled: true, selections: [], ...over });
 
 function world() {
   const b = { raw: idleSnapshot(0), writes: [], failNext: null, gate: null };

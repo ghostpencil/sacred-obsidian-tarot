@@ -3,7 +3,8 @@
 // written anywhere except through the controller, which publishes the public projection only.
 
 import { DEFAULT_LAYOUT_ID, LAYOUTS, MAX_CLARIFIERS, getLayout } from "../core/layouts.mjs";
-import { MAX_QUESTION_LENGTH, remainingCardIds } from "../core/ceremony-machine.mjs";
+import { MAX_QUESTION_LENGTH, readingPool, remainingCardIds } from "../core/ceremony-machine.mjs";
+import { DEFAULT_POOL, POOLS, cardGroups, poolCardIds } from "../core/deck.mjs";
 import { playersCanWriteSettings } from "../foundry/authority.mjs";
 import { CONSOLE_APP_ID, STAGE_APP_ID, TEMPLATES } from "../foundry/constants.mjs";
 import { saveReading } from "../foundry/journal-archive.mjs";
@@ -12,6 +13,7 @@ import { endChoices } from "../core/end-policy.mjs";
 
 const freshDraft = () => ({
   layoutId: DEFAULT_LAYOUT_ID,
+  pool: DEFAULT_POOL,
   publicQuestion: "",
   mode: "random",
   reversalsEnabled: false,
@@ -76,19 +78,25 @@ export function defineGmController(runtime) {
         draft,
         isPrepared: draft.mode === "prepared",
         layouts: LAYOUTS.map((l) => ({ id: l.id, name: l.name, selected: l.id === draft.layoutId })),
+        pools: deck ? POOLS.map((id) => ({
+          id,
+          name: game.i18n.format(id === "full" ? "SOT.Console.PoolFull" : "SOT.Console.PoolMajor", { count: poolCardIds(deck, id).length }),
+          selected: id === draft.pool
+        })) : [],
         hasRevealed: snapshot?.phase === "active" && snapshot.slots.some((s) => s.revealed),
         canResume: status.phase === "detached" && controller.canResume()
       };
       if (context.isIdle && context.isPrepared && deck) {
         const layout = getLayout(draft.layoutId);
-        const taken = new Set(layout.positions.map((p) => draft.picks[p.id]?.cardId).filter(Boolean));
+        const inPool = new Set(poolCardIds(deck, draft.pool) ?? []);
+        const taken = new Set(layout.positions.map((p) => draft.picks[p.id]?.cardId).filter((id) => inPool.has(id)));
         context.positions = layout.positions.map((p) => {
           const pick = draft.picks[p.id] ?? {};
           return {
             id: p.id,
             label: p.label,
             reversed: pick.reversed === true,
-            cards: deck.cards.map((c) => ({ id: c.id, name: c.name, selected: c.id === pick.cardId, taken: taken.has(c.id) && c.id !== pick.cardId }))
+            groups: this.#groups(draft.pool, (c) => ({ selected: c.id === pick.cardId, taken: taken.has(c.id) && c.id !== pick.cardId }))
           };
         });
       }
@@ -108,9 +116,18 @@ export function defineGmController(runtime) {
         context.clarifierCount = clarifierCount;
         context.clarifierMax = MAX_CLARIFIERS;
         context.canClarify = clarifierCount < MAX_CLARIFIERS && remaining.length > 0;
-        context.remaining = remaining.map((id) => ({ id, name: deck.getCard(id).name }));
+        const used = new Set(secret.slots.map((s) => s.cardId));
+        context.remainingGroups = this.#groups(readingPool(secret), () => ({}), used);
       }
       return context;
+    }
+
+    /** A pool's cards for a picker, grouped (Major Arcana, then each suit) under localized labels. */
+    #groups(pool, extra, exclude) {
+      return cardGroups(runtime.deck, pool, exclude).map((g) => ({
+        label: t(`SOT.Group.${g.id}`),
+        cards: g.cards.map((c) => ({ id: c.id, name: c.name, ...extra(c) }))
+      }));
     }
 
     _onRender(context, options) {
@@ -136,6 +153,7 @@ export function defineGmController(runtime) {
       }
       this.#draft = {
         layoutId: value("layoutId").value,
+        pool: value("pool")?.value ?? this.#draft.pool,
         publicQuestion: value("publicQuestion").value,
         mode: value("mode").value,
         reversalsEnabled: value("reversalsEnabled").checked,
@@ -165,6 +183,7 @@ export function defineGmController(runtime) {
         .map((p) => ({ slotId: p.id, cardId: d.picks[p.id].cardId, orientation: d.reversalsEnabled && d.picks[p.id].reversed ? "reversed" : "upright" }));
       return {
         deckId: runtime.deck.id,
+        pool: d.pool,
         layoutId: d.layoutId,
         publicQuestion: d.publicQuestion,
         mode: d.mode,

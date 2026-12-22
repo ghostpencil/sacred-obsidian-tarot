@@ -11,6 +11,7 @@
 
 import * as machine from "./ceremony-machine.mjs";
 import { abandonSnapshot, projectPublic } from "./public-projection.mjs";
+import { POOLS } from "./deck.mjs";
 import { ORIENTATIONS, deepFreeze, isNonEmptyString, isPlainObject, sameContent } from "./util.mjs";
 
 const refuse = (code, message) => ({ ok: false, code, message });
@@ -22,6 +23,7 @@ function matchesTable(state, live, deck) {
   if (!isPlainObject(state) || !isNonEmptyString(state.sessionId) || state.phase !== "active") return false;
   if (!live || live.phase !== "active" || live.sessionId !== state.sessionId) return false;
   if (state.deckId !== deck.id || state.deckVersion !== deck.version || !machine.MODES.includes(state.mode)) return false;
+  if (!POOLS.includes(machine.readingPool(state))) return false;
   if (!Array.isArray(state.slots) || !state.slots.every((s) => isPlainObject(s) && typeof s.revealed === "boolean"
     && typeof s.cardId === "string" && deck.getCard(s.cardId) && ORIENTATIONS.includes(s.orientation))) return false;
   try {

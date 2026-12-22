@@ -22,11 +22,21 @@
       "EnableSoundHint": "Your browser is holding sound until you click.",
       "Controls": "Your sound and motion settings"
     },
+    "Group": {
+      "major": "Major Arcana",
+      "sceptres": "Sceptres",
+      "chalices": "Chalices",
+      "blades": "Blades",
+      "thrones": "Thrones"
+    },
     "Console": {
       "Title": "Sacred Obsidian — GM Console",
       "Spread": "Spread",
       "Question": "Question or title (public)",
       "QuestionPlaceholder": "What lies ahead?",
+      "Pool": "Deck",
+      "PoolFull": "Full deck ({count} cards)",
+      "PoolMajor": "Major Arcana only ({count} cards)",
       "Mode": "Draw",
       "ModeRandom": "Random",
       "ModePrepared": "Prepared",

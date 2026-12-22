@@ -15,6 +15,11 @@ export const APPROVED_IDS = [
   "the-astronomican", "the-warp", "the-golden-dawn", "the-harbinger", "the-imperium"
 ];
 
+export const SUIT_IDS = ["sceptres", "chalices", "blades", "thrones"];
+export const RANK_IDS = ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"];
+/** The 56 approved Minor Arcana IDs in manifest order (owner approval 2026-12-22): suit by suit, ace to king. */
+export const MINOR_IDS = SUIT_IDS.flatMap((suit) => RANK_IDS.map((rank) => `${rank}-of-${suit}`));
+
 /** RNG that returns the given values in order and throws if asked for more. */
 export function scripted(values) {
   let i = 0;

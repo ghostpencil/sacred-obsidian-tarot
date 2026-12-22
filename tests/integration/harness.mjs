@@ -182,7 +182,7 @@ export const dialogClick = (c, action) => c.page.click(`dialog.application butto
 export const notifications = (c) => ev(c, () => [...document.querySelectorAll("#notifications .notification")].map((n) => n.textContent.trim()));
 
 /** Fill the idle draft form. `picks` is [[slotId, cardId, reversed?], ...] for prepared mode. */
-export async function fillDraft(c, { layoutId, question = "", mode = "random", reversals = false, significance = true, effects = true, sounds = true, picks = [] }) {
+export async function fillDraft(c, { layoutId, pool, question = "", mode = "random", reversals = false, significance = true, effects = true, sounds = true, picks = [] }) {
   await openConsole(c);
   const set = async (name, want) => {
     const box = c.page.locator(`${CONSOLE} [name="${name}"]`);
@@ -191,6 +191,10 @@ export async function fillDraft(c, { layoutId, question = "", mode = "random", r
   };
   await c.page.selectOption(`${CONSOLE} [name="layoutId"]`, layoutId);
   await c.page.waitForTimeout(250);
+  if (pool) {
+    await c.page.selectOption(`${CONSOLE} [name="pool"]`, pool);
+    await c.page.waitForTimeout(250);
+  }
   await c.page.selectOption(`${CONSOLE} [name="mode"]`, mode);
   await c.page.waitForTimeout(250);
   await set("reversalsEnabled", reversals);
